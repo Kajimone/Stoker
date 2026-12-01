@@ -1,0 +1,17 @@
+# Files the task commands create: rebuild them, don't commit them
+*.log
+.checker-bg*
+/shell_basics/build/
+/shell_basics/errors.txt
+/shell_basics/journal/
+/shell_basics/prices.txt
+/hello_world/closed
+/hello_world/hello
+/command_line/order
+/command_line/risk
+/command_line/tool
+/command_line/total
+/position_sizer/sizer
+/json_files/journal.json
+/interfaces/report.txt
+/alert_bot/alertbot

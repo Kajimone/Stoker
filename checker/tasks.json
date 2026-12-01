@@ -1,0 +1,6327 @@
+{
+"pages": [
+{
+"slug": "shell-basics",
+"title": "Shell - Terminal basics",
+"dir": "shell_basics",
+"generated": [
+"build",
+"errors.txt",
+"journal",
+"prices.txt"
+],
+"tasks": [
+{
+"n": 0,
+"title": "My first script",
+"adv": false,
+"files": [
+"0-hello.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./0-hello.sh",
+"out": "Hello from a script\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Folders",
+"adv": false,
+"files": [
+"1-folders.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./1-folders.sh",
+"out": "folders ready\n"
+},
+{
+"cmd": "./1-folders.sh",
+"out": "folders ready\n"
+},
+{
+"cmd": "ls journal",
+"out": "2026\nnotes\n"
+},
+{
+"cmd": "ls journal/2026",
+"out": "december\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Write to a file",
+"adv": false,
+"files": [
+"2-write.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./2-write.sh",
+"out": ""
+},
+{
+"cmd": "cat prices.txt",
+"out": "ES 4500.25\nNQ 18000.50\n"
+},
+{
+"cmd": "./2-write.sh",
+"out": ""
+},
+{
+"cmd": "cat prices.txt",
+"out": "ES 4500.25\nNQ 18000.50\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Count the lines",
+"adv": false,
+"files": [
+"3-count.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./3-count.sh",
+"out": "2\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Exit status",
+"adv": false,
+"files": [
+"4-status.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./4-status.sh",
+"out": "prices.txt\n0\n2\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Errors in a file",
+"adv": false,
+"files": [
+"5-errors.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./5-errors.sh",
+"out": "prices.txt\n"
+},
+{
+"cmd": "cat errors.txt",
+"out": "ls: cannot access 'missing.txt': No such file or directory\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Variables",
+"adv": false,
+"files": [
+"6-symbol.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./6-symbol.sh",
+"out": "Symbol: ES\n"
+},
+{
+"cmd": "SYMBOL=NQ ./6-symbol.sh",
+"out": "Symbol: NQ\n"
+},
+{
+"cmd": "export SYMBOL=CL",
+"out": ""
+},
+{
+"cmd": "./6-symbol.sh",
+"out": "Symbol: CL\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Run Go from a script",
+"adv": false,
+"files": [
+"7-goos.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./7-goos.sh",
+"out": "This machine runs linux\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Only if it worked",
+"adv": false,
+"files": [
+"8-chain.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "rm -rf build",
+"out": ""
+},
+{
+"cmd": "./8-chain.sh",
+"out": "build folder ready\n"
+},
+{
+"cmd": "./8-chain.sh",
+"out": "mkdir: cannot create directory \u2018build\u2019: File exists\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-hello-world",
+"title": "Go - Hello, World",
+"dir": "hello_world",
+"generated": [
+"closed",
+"hello"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Hello, trader",
+"adv": false,
+"files": [
+"0-hello/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-hello",
+"out": "Hello, trader!\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Build a binary",
+"adv": false,
+"files": [
+"1-build.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./1-build.sh",
+"out": ""
+},
+{
+"cmd": "ls hello",
+"out": "hello\n"
+},
+{
+"cmd": "./hello",
+"out": "Hello, trader!\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Ticker tape",
+"adv": false,
+"files": [
+"2-tape/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./2-tape",
+"out": "ES NQ CL GC\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Println adds the spaces",
+"adv": false,
+"files": [
+"3-println/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./3-println",
+"out": "Symbol: ES Price: 4500.25 Open: true\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Closing price",
+"adv": false,
+"files": [
+"4-printf/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./4-printf",
+"out": "ES closed at 4500.25 (+12 points, 0.27%)\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Escape sequences",
+"adv": false,
+"files": [
+"5-escapes/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./5-escapes",
+"out": "Symbol\tPrice\n\"ES\"\t4500.25\nC:\\trades\\journal.csv\n"
+},
+{
+"cmd": "go run ./5-escapes | cat -A",
+"out": "Symbol^IPrice$\n\"ES\"^I4500.25$\nC:\\trades\\journal.csv$\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Raw banner",
+"adv": false,
+"files": [
+"6-banner/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./6-banner",
+"out": "+------------------+\n|   GO  TRADER v1  |\n|  risk first. pnl |\n|      second.     |\n+------------------+\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Fix my code",
+"adv": false,
+"files": [
+"7-fix/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./7-fix",
+"out": "Risk check: OK\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Format and vet",
+"adv": false,
+"files": [
+"8-format/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "gofmt -l ./8-format",
+"out": ""
+},
+{
+"cmd": "go vet ./8-format",
+"out": ""
+},
+{
+"cmd": "go run ./8-format",
+"out": "MES: 3 contracts\nES: 1 contracts\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Market closed",
+"adv": true,
+"files": [
+"9-closed/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./9-closed",
+"out": "Market closed\nexit status 1\n"
+},
+{
+"cmd": "go build -o closed ./9-closed",
+"out": ""
+},
+{
+"cmd": "./closed",
+"out": "Market closed\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+},
+{
+"cmd": "./closed 2>/dev/null",
+"out": ""
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-variables-if-for",
+"title": "Go - Variables, if, else, for",
+"dir": "variables_if_for",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Declare and print",
+"adv": false,
+"files": [
+"0-declare/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-declare",
+"out": "MES 3 4500.25 true\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Zero values",
+"adv": false,
+"files": [
+"1-zero/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./1-zero",
+"out": "0|0|\"\"|false\nfloat64\nint\nstring\nbool\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Point value",
+"adv": false,
+"files": [
+"2-point_value/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./2-point_value",
+"out": "ES: $375.00\nMES: $37.50\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Long or short",
+"adv": false,
+"files": [
+"3-direction/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./3-direction 12",
+"out": "12 long wins\n"
+},
+{
+"cmd": "go run ./3-direction 0",
+"out": "0 flat\n"
+},
+{
+"cmd": "go run ./3-direction -5",
+"out": "-5 short wins\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Ticks to points",
+"adv": false,
+"files": [
+"4-ticks/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./4-ticks 13",
+"out": "13 ticks = 3 points and 1 ticks\n"
+},
+{
+"cmd": "go run ./4-ticks 8",
+"out": "8 ticks = 2 points and 0 ticks\n"
+},
+{
+"cmd": "go run ./4-ticks 3",
+"out": "3 ticks = 0 points and 3 ticks\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Notional value",
+"adv": false,
+"files": [
+"5-notional/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./5-notional",
+"out": "Notional: $450025.00\nMax contracts for $1000000.00: 4\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Risk gate",
+"adv": false,
+"files": [
+"6-gate/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./6-gate 0.5 200",
+"out": "ALLOWED\n"
+},
+{
+"cmd": "go run ./6-gate 1 999.99",
+"out": "ALLOWED\n"
+},
+{
+"cmd": "go run ./6-gate 1.5 200",
+"out": "BLOCKED: risk too high\n"
+},
+{
+"cmd": "go run ./6-gate 0.5 1000",
+"out": "BLOCKED: daily loss limit\n"
+},
+{
+"cmd": "go run ./6-gate 2 1500",
+"out": "BLOCKED: risk too high, daily loss limit\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Grade the trade",
+"adv": false,
+"files": [
+"7-grade/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./7-grade 3.5",
+"out": "3.5R: A\n"
+},
+{
+"cmd": "go run ./7-grade 2",
+"out": "2.0R: B\n"
+},
+{
+"cmd": "go run ./7-grade 1.2",
+"out": "1.2R: C\n"
+},
+{
+"cmd": "go run ./7-grade 0.5",
+"out": "0.5R: D\n"
+},
+{
+"cmd": "go run ./7-grade -1",
+"out": "-1.0R: F\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Countdown to the open",
+"adv": false,
+"files": [
+"8-countdown/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./8-countdown",
+"out": "5\n4\n3\n2\n1\nMarket open!\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Tick ladder",
+"adv": false,
+"files": [
+"9-ladder/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./9-ladder",
+"out": "4500.00\n4500.25\n4500.50\n4500.75\n4501.00\n4501.25\n4501.50\n4501.75\n4502.00\n"
+}
+]
+},
+{
+"n": 10,
+"title": "Weeks to target",
+"adv": false,
+"files": [
+"10-target/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./10-target",
+"out": "Week 1: 51000.00\nWeek 2: 52020.00\nWeek 3: 53060.40\nWeek 4: 54121.61\nWeek 5: 55204.04\nWeek 6: 56308.12\nWeek 7: 57434.28\nWeek 8: 58582.97\nWeek 9: 59754.63\nWeek 10: 60949.72\nTarget reached in 10 weeks\n"
+}
+]
+},
+{
+"n": 11,
+"title": "Buy, sell, hold",
+"adv": false,
+"files": [
+"11-bsh/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./11-bsh",
+"out": "1\n2\nBUY\n4\nSELL\nBUY\n7\n8\nBUY\nSELL\n11\nBUY\n13\n14\nHOLD\n16\n17\nBUY\n19\nSELL\n"
+}
+]
+},
+{
+"n": 12,
+"title": "Skip lunch",
+"adv": true,
+"files": [
+"12-lunch/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./12-lunch",
+"out": "09:00 trade\n10:00 trade\n11:00 trade\n13:00 trade\n14:00 trade\n15:00 trade\n16:00 flat, done for the day\n"
+}
+]
+},
+{
+"n": 13,
+"title": "Shadow hunt",
+"adv": true,
+"files": [
+"13-shadow/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./13-shadow",
+"out": "Inside: 51200.00\nFinal balance: 51200.00\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-functions",
+"title": "Go - Functions",
+"dir": "functions",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Points moved",
+"adv": false,
+"files": [
+"0-points/points.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-points/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(pointsMoved(4500, 4512.5))\n\tfmt.Println(pointsMoved(4500, 4490.25))\n\tfmt.Println(pointsMoved(18000, 18000))\n}\n"
+},
+{
+"cmd": "go run ./0-points",
+"out": "12.5\n-9.75\n0\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Long P/L",
+"adv": false,
+"files": [
+"1-long/pnl.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-long/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.2f\\n\", longPnL(4500, 4512.5, 50, 1))\n\tfmt.Printf(\"%.2f\\n\", longPnL(4500, 4512.5, 5, 3))\n\tfmt.Printf(\"%.2f\\n\", longPnL(4500, 4490.25, 50, 2))\n}\n"
+},
+{
+"cmd": "go run ./1-long",
+"out": "625.00\n187.50\n-975.00\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Long or short P/L",
+"adv": false,
+"files": [
+"2-side/pnl.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-side/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%+.2f\\n\", pnl(\"long\", 4500, 4510, 50, 1))\n\tfmt.Printf(\"%+.2f\\n\", pnl(\"short\", 4500, 4510, 50, 1))\n\tfmt.Printf(\"%+.2f\\n\", pnl(\"short\", 18000, 17950.5, 2, 4))\n}\n"
+},
+{
+"cmd": "go run ./2-side",
+"out": "+500.00\n-500.00\n+396.00\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Risk per contract",
+"adv": false,
+"files": [
+"3-risk/risk.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-risk/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tpts, usd := riskPerContract(4500, 4490, 50)\n\tfmt.Printf(\"ES long: %.2f points, $%.2f per contract\\n\", pts, usd)\n\tpts, usd = riskPerContract(4500, 4506.25, 5)\n\tfmt.Printf(\"MES short: %.2f points, $%.2f per contract\\n\", pts, usd)\n}\n"
+},
+{
+"cmd": "go run ./3-risk",
+"out": "ES long: 10.00 points, $500.00 per contract\nMES short: 6.25 points, $31.25 per contract\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Ticks and points",
+"adv": false,
+"files": [
+"4-split/split.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-split/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tp, t := splitTicks(13)\n\tfmt.Println(p, \"points\", t, \"ticks\")\n\tp, _ = splitTicks(40)\n\tfmt.Println(p, \"points\")\n\t_, t = splitTicks(7)\n\tfmt.Println(t, \"ticks left\")\n}\n"
+},
+{
+"cmd": "go run ./4-split",
+"out": "3 points 1 ticks\n10 points\n3 ticks left\n"
+}
+]
+},
+{
+"n": 5,
+"title": "How many contracts?",
+"adv": false,
+"files": [
+"5-size/size.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-size/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(contractsFor(50000, 1, 4500, 4490, 50))\n\tfmt.Println(contractsFor(50000, 1, 4500, 4490, 5))\n\tfmt.Println(contractsFor(100000, 2, 4500, 4510, 50))\n\tfmt.Println(contractsFor(2000, 1, 4500, 4480, 5))\n\tfmt.Println(contractsFor(50000, 1, 4500, 4500, 50))\n}\n"
+},
+{
+"cmd": "go run ./5-size",
+"out": "1\n10\n4\n0\n0\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Total P/L",
+"adv": false,
+"files": [
+"6-total/total.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-total/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.2f\\n\", totalPnL())\n\tfmt.Printf(\"%.2f\\n\", totalPnL(250))\n\tfmt.Printf(\"%.2f\\n\", totalPnL(250, -125.5, 480, -60))\n}\n"
+},
+{
+"cmd": "go run ./6-total",
+"out": "0.00\n250.00\n544.50\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Win rate",
+"adv": false,
+"files": [
+"7-winrate/winrate.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-winrate/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.1f%%\\n\", winRate())\n\tfmt.Printf(\"%.1f%%\\n\", winRate(100, -50, 0, 75))\n\tfmt.Printf(\"%.1f%%\\n\", winRate(10, 20, 30))\n\tfmt.Printf(\"%.1f%%\\n\", winRate(-10, -20, 5))\n}\n"
+},
+{
+"cmd": "go run ./7-winrate",
+"out": "0.0%\n50.0%\n100.0%\n33.3%\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Commission closure",
+"adv": false,
+"files": [
+"8-commission/commission.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-commission/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcheap := makeCommission(0.62)\n\tpricey := makeCommission(2.25)\n\tfmt.Printf(\"%.2f\\n\", cheap(1))\n\tfmt.Printf(\"%.2f\\n\", cheap(10))\n\tfmt.Printf(\"%.2f\\n\", pricey(10))\n}\n"
+},
+{
+"cmd": "go run ./8-commission",
+"out": "1.24\n12.40\n45.00\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Compounding, recursively",
+"adv": false,
+"files": [
+"9-compound/compound.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-compound/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.2f\\n\", compound(50000, 0.02, 0))\n\tfmt.Printf(\"%.2f\\n\", compound(50000, 0.02, 10))\n\tfmt.Printf(\"%.2f\\n\", compound(50000, -0.01, 4))\n}\n"
+},
+{
+"cmd": "go run ./9-compound",
+"out": "50000.00\n60949.72\n48029.80\n"
+}
+]
+},
+{
+"n": 10,
+"title": "Deferred close",
+"adv": false,
+"files": [
+"10-defer/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 10-defer/main.go",
+"out": "package main\n\nfunc main() {\n\ttrade(\"ES\")\n\ttrade(\"NQ\")\n}\n"
+},
+{
+"cmd": "go run ./10-defer",
+"out": "Open ES\nManage ES\nClose ES\nOpen NQ\nManage NQ\nClose NQ\n"
+}
+]
+},
+{
+"n": 11,
+"title": "R multiple",
+"adv": true,
+"files": [
+"11-r/r.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 11-r/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.2fR\\n\", rMultiple(\"long\", 4500, 4490, 4530))\n\tfmt.Printf(\"%.2fR\\n\", rMultiple(\"long\", 4500, 4490, 4490))\n\tfmt.Printf(\"%.2fR\\n\", rMultiple(\"short\", 4500, 4508, 4488))\n\tfmt.Printf(\"%.2fR\\n\", rMultiple(\"short\", 4500, 4500, 4488))\n}\n"
+},
+{
+"cmd": "go run ./11-r",
+"out": "3.00R\n-1.00R\n1.50R\n0.00R\n"
+}
+]
+},
+{
+"n": 12,
+"title": "Break-even price",
+"adv": true,
+"files": [
+"12-breakeven/breakeven.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 12-breakeven/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.4f\\n\", breakEven(\"long\", 4500, 50, 2.25, 1))\n\tfmt.Printf(\"%.4f\\n\", breakEven(\"short\", 4500, 5, 0.62, 4))\n\tfmt.Printf(\"%.4f\\n\", breakEven(\"long\", 18000, 2, 0.62, 10))\n}\n"
+},
+{
+"cmd": "go run ./12-breakeven",
+"out": "4500.0900\n4499.7520\n18000.6200\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-slices-maps",
+"title": "Go - Arrays, slices and maps",
+"dir": "slices_maps",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Last five closes",
+"adv": false,
+"files": [
+"0-array/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-array",
+"out": "[4498.5 4502.25 4510 4507.75 4512.5]\nCloses: 5\nFirst: 4498.5 Last: 4512.5\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Trade log",
+"adv": false,
+"files": [
+"1-slice/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./1-slice",
+"out": "[120 -45.5 300 -80 210]\nTrades: 5\nLast trade: 210\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Average price",
+"adv": false,
+"files": [
+"2-average/average.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-average/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%.2f\\n\", average([]float64{4498.5, 4502.25, 4510, 4507.75, 4512.5}))\n\tfmt.Printf(\"%.2f\\n\", average([]float64{100}))\n\tfmt.Printf(\"%.2f\\n\", average(nil))\n}\n"
+},
+{
+"cmd": "go run ./2-average",
+"out": "4506.20\n100.00\n0.00\n"
+}
+]
+},
+{
+"n": 3,
+"title": "High and low",
+"adv": false,
+"files": [
+"3-highlow/highlow.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-highlow/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprices := []float64{4502.25, 4498.5, 4512.5, 4510, 4507.75}\n\th, l := highLow(prices)\n\tfmt.Println(\"High:\", h, \"Low:\", l)\n\tfmt.Println(\"Unchanged:\", prices)\n\th, l = highLow([]float64{-3, -1, -7})\n\tfmt.Println(\"High:\", h, \"Low:\", l)\n\th, l = highLow(nil)\n\tfmt.Println(\"High:\", h, \"Low:\", l)\n}\n"
+},
+{
+"cmd": "go run ./3-highlow",
+"out": "High: 4512.5 Low: 4498.5\nUnchanged: [4502.25 4498.5 4512.5 4510 4507.75]\nHigh: -1 Low: -7\nHigh: 0 Low: 0\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Last N",
+"adv": false,
+"files": [
+"4-lastn/lastn.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-lastn/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tp := []float64{10, 11, 12, 13, 14}\n\tfmt.Println(lastN(p, 2))\n\tfmt.Println(lastN(p, 5))\n\tfmt.Println(lastN(p, 9))\n\tfmt.Println(lastN(p, 0))\n}\n"
+},
+{
+"cmd": "go run ./4-lastn",
+"out": "[13 14]\n[10 11 12 13 14]\n[10 11 12 13 14]\n[]\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Simple moving average",
+"adv": false,
+"files": [
+"5-sma/sma.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-sma/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcloses := []float64{10, 11, 12, 13, 14, 18}\n\tfmt.Println(sma(closes, 3))\n\tfmt.Println(sma(closes, 6))\n\tfmt.Println(sma(closes, 1))\n\tfmt.Println(sma(closes, 7))\n}\n"
+},
+{
+"cmd": "go run ./5-sma",
+"out": "[11 12 13 15]\n[13]\n[10 11 12 13 14 18]\n[]\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Winners only",
+"adv": false,
+"files": [
+"6-winners/winners.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-winners/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttrades := []float64{120, -45.5, 0, 300, -80}\n\tfmt.Println(winners(trades))\n\tfmt.Println(trades)\n\tfmt.Println(winners([]float64{-1, -2}))\n}\n"
+},
+{
+"cmd": "go run ./6-winners",
+"out": "[120 300]\n[120 -45.5 0 300 -80]\n[]\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Don't touch my data",
+"adv": false,
+"files": [
+"7-changes/changes.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-changes/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprices := []float64{4000, 4040, 3980, 4100}\n\tch := percentChanges(prices)\n\tfor i, c := range ch {\n\t\tfmt.Printf(\"%.2f -> %+.2f%%\\n\", prices[i], c)\n\t}\n\tfmt.Println(\"Input still:\", prices)\n\tfmt.Println(len(percentChanges(nil)))\n}\n"
+},
+{
+"cmd": "go run ./7-changes",
+"out": "4000.00 -> +0.00%\n4040.00 -> +1.00%\n3980.00 -> -0.50%\n4100.00 -> +2.50%\nInput still: [4000 4040 3980 4100]\n0\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Contract specs",
+"adv": false,
+"files": [
+"8-specs/specs.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-specs/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []string{\"ES\", \"MNQ\", \"CL\", \"BTC\"} {\n\t\tv, ok := pointValue(s)\n\t\tif !ok {\n\t\t\tfmt.Println(s, \"unknown symbol\")\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%s $%.2f per point\\n\", s, v)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./8-specs",
+"out": "ES $50.00 per point\nMNQ $2.00 per point\nCL $1000.00 per point\nBTC unknown symbol\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Trades per symbol",
+"adv": false,
+"files": [
+"9-count/count.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-count/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\nfunc main() {\n\ttrades := []string{\"ES\", \"NQ\", \"ES\", \"CL\", \"ES\", \"NQ\"}\n\tcounts := countBySymbol(trades)\n\tkeys := []string{}\n\tfor k := range counts {\n\t\tkeys = append(keys, k)\n\t}\n\tsort.Strings(keys)\n\tfor _, k := range keys {\n\t\tfmt.Println(k, counts[k])\n\t}\n\tfmt.Println(len(countBySymbol(nil)))\n}\n"
+},
+{
+"cmd": "go run ./9-count",
+"out": "CL 1\nES 3\nNQ 2\n0\n"
+}
+]
+},
+{
+"n": 10,
+"title": "P/L per symbol",
+"adv": false,
+"files": [
+"10-bysymbol/bysymbol.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 10-bysymbol/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\nfunc main() {\n\tsymbols := []string{\"ES\", \"NQ\", \"ES\", \"CL\", \"NQ\"}\n\tpnls := []float64{500, -200, -150, 1000, 360}\n\tm := pnlBySymbol(symbols, pnls)\n\tkeys := []string{}\n\tfor k := range m {\n\t\tkeys = append(keys, k)\n\t}\n\tsort.Strings(keys)\n\tfor _, k := range keys {\n\t\tfmt.Printf(\"%s %+.2f\\n\", k, m[k])\n\t}\n\tfmt.Println(len(pnlBySymbol(symbols, pnls[:2])))\n}\n"
+},
+{
+"cmd": "go run ./10-bysymbol",
+"out": "CL +1000.00\nES +350.00\nNQ +160.00\n0\n"
+}
+]
+},
+{
+"n": 11,
+"title": "Close flat positions",
+"adv": false,
+"files": [
+"11-flat/flat.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 11-flat/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tpos := map[string]int{\"ES\": 2, \"NQ\": 0, \"CL\": -1, \"MES\": 0}\n\tremoveFlat(pos)\n\tfmt.Println(len(pos))\n\tfmt.Println(pos)\n}\n"
+},
+{
+"cmd": "go run ./11-flat",
+"out": "2\nmap[CL:-1 ES:2]\n"
+}
+]
+},
+{
+"n": 12,
+"title": "Sorted report",
+"adv": false,
+"files": [
+"12-report/report.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 12-report/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tm := map[string]float64{\"NQ\": 160, \"ES\": 350, \"CL\": -1000, \"MES\": 12.5}\n\tfmt.Println(sortedSymbols(m))\n\tprintReport(m)\n}\n"
+},
+{
+"cmd": "go run ./12-report",
+"out": "[CL ES MES NQ]\nCL     -1000.00\nES      +350.00\nMES      +12.50\nNQ      +160.00\n"
+}
+]
+},
+{
+"n": 13,
+"title": "Equity curve and max drawdown",
+"adv": true,
+"files": [
+"13-drawdown/drawdown.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 13-drawdown/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttrades := []float64{500, -300, -400, 1100, -600}\n\tcurve := equityCurve(50000, trades)\n\tfmt.Println(curve)\n\tfmt.Printf(\"Max drawdown: %.2f\\n\", maxDrawdown(curve))\n\tfmt.Printf(\"Max drawdown: %.2f\\n\", maxDrawdown(equityCurve(100, []float64{10, 10, 10})))\n\tfmt.Printf(\"Max drawdown: %.2f\\n\", maxDrawdown(nil))\n}\n"
+},
+{
+"cmd": "go run ./13-drawdown",
+"out": "[50000 50500 50200 49800 50900 50300]\nMax drawdown: 700.00\nMax drawdown: 0.00\nMax drawdown: 0.00\n"
+}
+]
+},
+{
+"n": 14,
+"title": "Streaks",
+"adv": true,
+"files": [
+"14-streaks/streaks.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 14-streaks/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(streaks([]float64{10, 20, -5, 30, 40, 50, -1, -2, 0, -3}))\n\tfmt.Println(streaks([]float64{-1, -1, -1}))\n\tfmt.Println(streaks(nil))\n}\n"
+},
+{
+"cmd": "go run ./14-streaks",
+"out": "3 2\n0 3\n0 0\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-structs-methods",
+"title": "Go - Structs and methods",
+"dir": "structs_methods",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Contract",
+"adv": false,
+"files": [
+"0-contract/contract.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-contract/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tes := Contract{Symbol: \"ES\", PointValue: 50, TickSize: 0.25}\n\tvar empty Contract\n\tmes := es\n\tmes.Symbol = \"MES\"\n\tmes.PointValue = 5\n\tfmt.Println(es)\n\tfmt.Printf(\"%+v\\n\", mes)\n\tfmt.Printf(\"%+v\\n\", empty)\n\tfmt.Println(es == mes, es.TickSize == mes.TickSize)\n}\n"
+},
+{
+"cmd": "go run ./0-contract",
+"out": "{ES 50 0.25}\n{Symbol:MES PointValue:5 TickSize:0.25}\n{Symbol: PointValue:0 TickSize:0}\nfalse true\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Side",
+"adv": false,
+"files": [
+"1-side/side.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-side/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(Long, \"->\", Long.Opposite())\n\tfmt.Println(Short, \"->\", Short.Opposite())\n\tfmt.Printf(\"%q\\n\", Side(\"flat\").Opposite())\n}\n"
+},
+{
+"cmd": "go run ./1-side",
+"out": "long -> short\nshort -> long\n\"\"\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Trade and points",
+"adv": false,
+"files": [
+"2-trade/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-trade/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := Trade{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510.25, Contracts: 2, PointValue: 50}\n\tb := Trade{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20}\n\tfmt.Printf(\"%+v\\n\", a)\n\tfmt.Println(a.Points(), b.Points())\n}\n"
+},
+{
+"cmd": "go run ./2-trade",
+"out": "{Symbol:ES Side:long Entry:4500 Exit:4510.25 Contracts:2 PointValue:50}\n10.25 -25\n"
+}
+]
+},
+{
+"n": 3,
+"title": "P/L and wins",
+"adv": false,
+"files": [
+"3-pnl/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-pnl/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, t := range []Trade{\n\t\t{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510, Contracts: 2, PointValue: 50},\n\t\t{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20},\n\t\t{Symbol: \"MES\", Side: Long, Entry: 4500, Exit: 4500, Contracts: 3, PointValue: 5},\n\t\t{Symbol: \"ES\", Side: Short, Entry: 4520, Exit: 4505.5, Contracts: 1, PointValue: 50},\n\t\t{Symbol: \"CL\", Side: Long, Entry: 78.5, Exit: 78.1, Contracts: 1, PointValue: 1000},\n\t} {\n\t\tfmt.Printf(\"%-4s %-5s %+9.2f win=%t\\n\", t.Symbol, t.Side, t.PnL(), t.IsWin())\n\t}\n}\n"
+},
+{
+"cmd": "go run ./3-pnl",
+"out": "ES   long   +1000.00 win=true\nNQ   short   -500.00 win=false\nMES  long      +0.00 win=false\nES   short   +725.00 win=true\nCL   long    -400.00 win=false\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Contract constructor",
+"adv": false,
+"files": [
+"4-new/contract.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-new/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []string{\"ES\", \"CL\", \"MNQ\", \"BTC\"} {\n\t\tc, ok := NewContract(s)\n\t\tfmt.Printf(\"%-3s ok=%-5t %+v\\n\", s, ok, c)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./4-new",
+"out": "ES  ok=true  {Symbol:ES PointValue:50 TickSize:0.25}\nCL  ok=true  {Symbol:CL PointValue:1000 TickSize:0.01}\nMNQ ok=true  {Symbol:MNQ PointValue:2 TickSize:0.25}\nBTC ok=false {Symbol: PointValue:0 TickSize:0}\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Open position",
+"adv": false,
+"files": [
+"5-position/position.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-position/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tes := Contract{Symbol: \"ES\", PointValue: 50, TickSize: 0.25}\n\tp := Position{Contract: es, Side: Short, Entry: 4500, Contracts: 2}\n\tfor _, price := range []float64{4500, 4490.5, 4512.25} {\n\t\tfmt.Printf(\"%s %s x%d @ %.2f | market %.2f | open P/L %+.2f\\n\",\n\t\t\tp.Contract.Symbol, p.Side, p.Contracts, p.Entry, price, p.PnLAt(price))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./5-position",
+"out": "ES short x2 @ 4500.00 | market 4500.00 | open P/L +0.00\nES short x2 @ 4500.00 | market 4490.50 | open P/L +950.00\nES short x2 @ 4500.00 | market 4512.25 | open P/L -1225.00\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Day total",
+"adv": false,
+"files": [
+"6-day/trade.go",
+"6-day/day.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-day/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttrades := []Trade{\n\t\t{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510, Contracts: 2, PointValue: 50},\n\t\t{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20},\n\t\t{Symbol: \"MES\", Side: Long, Entry: 4500, Exit: 4500, Contracts: 3, PointValue: 5},\n\t\t{Symbol: \"ES\", Side: Short, Entry: 4520, Exit: 4505.5, Contracts: 1, PointValue: 50},\n\t\t{Symbol: \"CL\", Side: Long, Entry: 78.5, Exit: 78.1, Contracts: 1, PointValue: 1000},\n\t}\n\tfmt.Printf(\"Day P/L: %+.2f\\n\", dayPnL(trades))\n\tfmt.Printf(\"Day P/L: %+.2f\\n\", dayPnL(trades[:2]))\n\tfmt.Printf(\"Day P/L: %+.2f\\n\", dayPnL(nil))\n}\n"
+},
+{
+"cmd": "go run ./6-day",
+"out": "Day P/L: +825.00\nDay P/L: +500.00\nDay P/L: +0.00\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Print a trade",
+"adv": false,
+"files": [
+"7-string/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-string/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tt := Trade{Symbol: \"ES\", Side: Long, Entry: 4500.25, Exit: 4510.5, Contracts: 2, PointValue: 50}\n\tfmt.Println(t)\n\tfor _, t := range []Trade{\n\t\t{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510, Contracts: 2, PointValue: 50},\n\t\t{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20},\n\t\t{Symbol: \"MES\", Side: Long, Entry: 4500, Exit: 4500, Contracts: 3, PointValue: 5},\n\t\t{Symbol: \"ES\", Side: Short, Entry: 4520, Exit: 4505.5, Contracts: 1, PointValue: 50},\n\t\t{Symbol: \"CL\", Side: Long, Entry: 78.5, Exit: 78.1, Contracts: 1, PointValue: 1000},\n\t} {\n\t\tfmt.Println(t)\n\t}\n\ts := fmt.Sprintf(\"%v\", t)\n\tfmt.Println(len(s))\n}\n"
+},
+{
+"cmd": "go run ./7-string",
+"out": "ES long 2 @ 4500.25 -> 4510.50 (+1025.00)\nES long 2 @ 4500.00 -> 4510.00 (+1000.00)\nNQ short 1 @ 18000.00 -> 18025.00 (-500.00)\nMES long 3 @ 4500.00 -> 4500.00 (+0.00)\nES short 1 @ 4520.00 -> 4505.50 (+725.00)\nCL long 1 @ 78.50 -> 78.10 (-400.00)\n41\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Group by side",
+"adv": false,
+"files": [
+"8-group/trade.go",
+"8-group/group.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-group/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tg := bySide([]Trade{\n\t\t{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510, Contracts: 2, PointValue: 50},\n\t\t{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20},\n\t\t{Symbol: \"MES\", Side: Long, Entry: 4500, Exit: 4500, Contracts: 3, PointValue: 5},\n\t\t{Symbol: \"ES\", Side: Short, Entry: 4520, Exit: 4505.5, Contracts: 1, PointValue: 50},\n\t\t{Symbol: \"CL\", Side: Long, Entry: 78.5, Exit: 78.1, Contracts: 1, PointValue: 1000},\n\t})\n\tfor _, side := range []Side{Long, Short} {\n\t\tfmt.Println(side, len(g[side]))\n\t\tfor _, t := range g[side] {\n\t\t\tfmt.Printf(\"  %s %+.2f\\n\", t.Symbol, t.PnL())\n\t\t}\n\t}\n\tfmt.Println(len(bySide(nil)))\n}\n"
+},
+{
+"cmd": "go run ./8-group",
+"out": "long 3\n  ES +1000.00\n  MES +0.00\n  CL -400.00\nshort 2\n  NQ -500.00\n  ES +725.00\n0\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Account and drawdown",
+"adv": false,
+"files": [
+"9-account/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-account/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := Account{StartBalance: 50000, Balance: 49200, MaxLoss: 2000}\n\tfmt.Printf(\"Threshold: %.2f\\n\", a.Threshold())\n\tfor _, open := range []float64{0, 350, -900, -1300} {\n\t\tfmt.Printf(\"open %+8.2f | equity %.2f | remaining %+.2f\\n\", open, a.Equity(open), a.Remaining(open))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./9-account",
+"out": "Threshold: 48000.00\nopen    +0.00 | equity 49200.00 | remaining +1200.00\nopen  +350.00 | equity 49550.00 | remaining +1550.00\nopen  -900.00 | equity 48300.00 | remaining +300.00\nopen -1300.00 | equity 47900.00 | remaining -100.00\n"
+}
+]
+},
+{
+"n": 10,
+"title": "Copies are copies",
+"adv": true,
+"files": [
+"10-copy/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 10-copy/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := Account{StartBalance: 50000, Balance: 50000, MaxLoss: 2000}\n\tb := a\n\tb.Balance = 48000\n\tc := a.Deposit(1000)\n\tfmt.Printf(\"a: %.2f\\n\", a.Balance)\n\tfmt.Printf(\"b: %.2f\\n\", b.Balance)\n\tfmt.Printf(\"c: %.2f\\n\", c.Balance)\n\tfmt.Println(a == c, a == Account{StartBalance: 50000, Balance: 50000, MaxLoss: 2000})\n}\n"
+},
+{
+"cmd": "go run ./10-copy",
+"out": "a: 50000.00\nb: 48000.00\nc: 51000.00\nfalse true\n"
+}
+]
+},
+{
+"n": 11,
+"title": "Trading stats",
+"adv": true,
+"files": [
+"11-stats/trade.go",
+"11-stats/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 11-stats/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []Stats{summarize([]Trade{\n\t\t{Symbol: \"ES\", Side: Long, Entry: 4500, Exit: 4510, Contracts: 2, PointValue: 50},\n\t\t{Symbol: \"NQ\", Side: Short, Entry: 18000, Exit: 18025, Contracts: 1, PointValue: 20},\n\t\t{Symbol: \"MES\", Side: Long, Entry: 4500, Exit: 4500, Contracts: 3, PointValue: 5},\n\t\t{Symbol: \"ES\", Side: Short, Entry: 4520, Exit: 4505.5, Contracts: 1, PointValue: 50},\n\t\t{Symbol: \"CL\", Side: Long, Entry: 78.5, Exit: 78.1, Contracts: 1, PointValue: 1000},\n\t}), summarize(nil)} {\n\t\tfmt.Printf(\"count=%d wins=%d losses=%d winrate=%.1f%% net=%+.2f avgwin=%.2f avgloss=%.2f\\n\",\n\t\t\ts.Count, s.Wins, s.Losses, s.WinRate, s.Net, s.AvgWin, s.AvgLoss)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./11-stats",
+"out": "count=5 wins=2 losses=2 winrate=40.0% net=+825.00 avgwin=862.50 avgloss=-450.00\ncount=0 wins=0 losses=0 winrate=0.0% net=+0.00 avgwin=0.00 avgloss=0.00\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-pointers",
+"title": "Go - Pointers",
+"dir": "pointers",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Swap",
+"adv": false,
+"files": [
+"0-swap/swap.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-swap/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tentry, exit := 4500.25, 4510.5\n\tfmt.Println(entry, exit)\n\tswap(&entry, &exit)\n\tfmt.Println(entry, exit)\n}\n"
+},
+{
+"cmd": "go run ./0-swap",
+"out": "4500.25 4510.5\n4510.5 4500.25\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Clamp to zero",
+"adv": false,
+"files": [
+"1-clamp/clamp.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-clamp/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tpnl := -125.5\n\tfmt.Println(clampNegative(&pnl), pnl)\n\tfmt.Println(clampNegative(&pnl), pnl)\n\twin := 300.0\n\tfmt.Println(clampNegative(&win), win)\n\tfmt.Println(clampNegative(nil))\n}\n"
+},
+{
+"cmd": "go run ./1-clamp",
+"out": "true 0\nfalse 0\nfalse 300\nfalse\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Deposit and withdraw",
+"adv": false,
+"files": [
+"2-account/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-account/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar a Account\n\ta.Deposit(1000)\n\tfmt.Println(a.Balance)\n\tfmt.Println(a.Withdraw(250), a.Balance)\n\tfmt.Println(a.Withdraw(5000), a.Balance)\n\tp := &a\n\tp.Deposit(0.5)\n\tfmt.Println(a.Balance)\n}\n"
+},
+{
+"cmd": "go run ./2-account",
+"out": "1000\ntrue 750\nfalse 750\n750.5\n"
+}
+]
+},
+{
+"n": 3,
+"title": "New account",
+"adv": false,
+"files": [
+"3-new/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-new/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := NewAccount(50000, 2000)\n\tfor _, pnl := range []float64{500, -300, 1200, -2500} {\n\t\ta.ApplyTrade(pnl)\n\t\tfmt.Printf(\"%+8.2f -> balance %.2f peak %.2f\\n\", pnl, a.Balance, a.Peak)\n\t}\n\tfmt.Printf(\"%T\\n\", a)\n}\n"
+},
+{
+"cmd": "go run ./3-new",
+"out": " +500.00 -> balance 50500.00 peak 50500.00\n -300.00 -> balance 50200.00 peak 50500.00\n+1200.00 -> balance 51400.00 peak 51400.00\n-2500.00 -> balance 48900.00 peak 51400.00\n*main.Account\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Fees in place",
+"adv": false,
+"files": [
+"4-fees/fees.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-fees/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Fill struct {\n\tSymbol    string\n\tContracts int\n\tPnL       float64\n}\n\nfunc main() {\n\tfills := []Fill{\n\t\t{Symbol: \"ES\", Contracts: 2, PnL: 500},\n\t\t{Symbol: \"MES\", Contracts: 10, PnL: -40},\n\t}\n\tapplyFees(fills, 0.62)\n\tfor _, f := range fills {\n\t\tfmt.Printf(\"%s %.2f\\n\", f.Symbol, f.PnL)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./4-fees",
+"out": "ES 497.52\nMES -52.40\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Find a position",
+"adv": false,
+"files": [
+"5-find/find.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-find/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Position struct {\n\tSymbol    string\n\tContracts int\n}\n\nfunc main() {\n\tpositions := []Position{{\"ES\", 2}, {\"NQ\", -1}}\n\tp := findPosition(positions, \"NQ\")\n\tp.Contracts = 3\n\tfmt.Println(positions)\n\tfmt.Println(findPosition(positions, \"CL\") == nil)\n}\n"
+},
+{
+"cmd": "go run ./5-find",
+"out": "[{ES 2} {NQ 3}]\ntrue\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Nil-safe summary",
+"adv": false,
+"files": [
+"6-nil/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-nil/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := &Account{Balance: 49875.5}\n\tfmt.Println(a.Summary())\n\tvar none *Account\n\tfmt.Println(none.Summary())\n}\n"
+},
+{
+"cmd": "go run ./6-nil",
+"out": "balance: 49875.50\nno account\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Position book",
+"adv": false,
+"files": [
+"7-book/book.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-book/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Position struct {\n\tSymbol    string\n\tContracts int\n}\n\nfunc main() {\n\tbook := map[string]*Position{}\n\taddFill(book, \"ES\", 2)\n\taddFill(book, \"NQ\", -1)\n\taddFill(book, \"ES\", 1)\n\tfmt.Println(len(book), *book[\"ES\"], *book[\"NQ\"])\n\taddFill(book, \"NQ\", 1)\n\t_, ok := book[\"NQ\"]\n\tfmt.Println(len(book), ok)\n}\n"
+},
+{
+"cmd": "go run ./7-book",
+"out": "2 {ES 3} {NQ -1}\n1 false\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Trailing drawdown",
+"adv": true,
+"files": [
+"8-trailing/eval.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-trailing/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\te := NewEval(50000, 2000)\n\tfor day, pnl := range []float64{800, 1700, -1500, -600, -1200, 900} {\n\t\te.CloseDay(pnl)\n\t\tfmt.Printf(\"day %d %+8.2f | balance %.2f peak %.2f threshold %.2f failed=%t\\n\",\n\t\t\tday+1, pnl, e.Balance, e.Peak, e.Threshold(), e.Failed)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./8-trailing",
+"out": "day 1  +800.00 | balance 50800.00 peak 50800.00 threshold 48800.00 failed=false\nday 2 +1700.00 | balance 52500.00 peak 52500.00 threshold 50000.00 failed=false\nday 3 -1500.00 | balance 51000.00 peak 52500.00 threshold 50000.00 failed=false\nday 4  -600.00 | balance 50400.00 peak 52500.00 threshold 50000.00 failed=false\nday 5 -1200.00 | balance 49200.00 peak 52500.00 threshold 50000.00 failed=true\nday 6  +900.00 | balance 49200.00 peak 52500.00 threshold 50000.00 failed=true\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-errors",
+"title": "Go - Errors",
+"dir": "error_handling",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Safe ratio",
+"adv": false,
+"files": [
+"0-ratio/ratio.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-ratio/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, b := range []float64{4, 0} {\n\t\tr, err := ratio(10, b)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(r)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./0-ratio",
+"out": "2.5\nerror: division by zero\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Parse a price",
+"adv": false,
+"files": [
+"1-parse/parse.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-parse/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc main() {\n\tfor _, s := range []string{\"4500.25\", \"45O0\", \"\", \"-3\", \"0\"} {\n\t\tp, err := parsePrice(s)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err, \"| syntax:\", errors.Is(err, strconv.ErrSyntax))\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(\"ok:\", p)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./1-parse",
+"out": "ok: 4500.25\nerror: invalid price \"45O0\": strconv.ParseFloat: parsing \"45O0\": invalid syntax | syntax: true\nerror: invalid price \"\": strconv.ParseFloat: parsing \"\": invalid syntax | syntax: true\nerror: price must be positive, got -3 | syntax: false\nerror: price must be positive, got 0 | syntax: false\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Unknown symbol",
+"adv": false,
+"files": [
+"2-sentinel/symbol.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-sentinel/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfor _, s := range []string{\"ES\", \"BTC\", \"MNQ\"} {\n\t\tv, err := pointValue(s)\n\t\tif errors.Is(err, ErrUnknownSymbol) {\n\t\t\tfmt.Println(\"skip:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(s, v)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./2-sentinel",
+"out": "ES 50\nskip: \"BTC\": unknown symbol\nMNQ 2\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Validate an order",
+"adv": false,
+"files": [
+"3-validate/validate.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-validate/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(validateOrder(\"long\", 4500, 4490, 2))\n\tfmt.Println(validateOrder(\"buy\", 4500, 4490, 2))\n\tfmt.Println(validateOrder(\"long\", 4500, 4490, 0))\n\tfmt.Println(validateOrder(\"short\", -1, 4490, 1))\n\tfmt.Println(validateOrder(\"long\", 4500, 4510.5, 1))\n\tfmt.Println(validateOrder(\"short\", 4500, 4490, 1))\n}\n"
+},
+{
+"cmd": "go run ./3-validate",
+"out": "<nil>\nside must be long or short, got \"buy\"\ncontracts must be positive, got 0\nentry must be positive, got -1\nstop 4510.5 must be below entry 4500 for a long\nstop 4490 must be above entry 4500 for a short\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Rule broken",
+"adv": false,
+"files": [
+"4-custom/rule.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-custom/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfor _, risk := range []float64{350, 725.5} {\n\t\terr := checkRisk(risk, 500)\n\t\tvar re *RuleError\n\t\tif errors.As(err, &re) {\n\t\t\tfmt.Println(err)\n\t\t\tfmt.Printf(\"reduce risk by %.2f\\n\", re.Value-re.Limit)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(\"ok\", err == nil)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./4-custom",
+"out": "ok true\nrule max risk per trade broken: 725.50 > 500.00\nreduce risk by 225.50\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Wrap all the way up",
+"adv": false,
+"files": [
+"5-wrap/wrap.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-wrap/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc main() {\n\tb, err := loadAccount(\"LUC-001\", \"50000\")\n\tfmt.Println(b, err)\n\t_, err = loadAccount(\"LUC-002\", \"fifty\")\n\tfmt.Println(err)\n\tfmt.Println(errors.Is(err, strconv.ErrSyntax))\n}\n"
+},
+{
+"cmd": "go run ./5-wrap",
+"out": "50000 <nil>\nload account LUC-002: parse balance: strconv.ParseFloat: parsing \"fifty\": invalid syntax\ntrue\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Size or explain",
+"adv": false,
+"files": [
+"6-size/size.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-size/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcases := [][5]float64{\n\t\t{50000, 1, 4500, 4490, 50},\n\t\t{50000, 1, 4500, 4510, 5},\n\t\t{0, 1, 4500, 4490, 50},\n\t\t{50000, 7, 4500, 4490, 50},\n\t\t{50000, 1, 4500, 4500, 50},\n\t\t{50000, 1, 4500, 4490, 0},\n\t\t{2000, 1, 4500, 4480, 50},\n\t}\n\tfor _, c := range cases {\n\t\tn, err := contracts(c[0], c[1], c[2], c[3], c[4])\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(\"contracts:\", n)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./6-size",
+"out": "contracts: 1\ncontracts: 10\nerror: balance must be positive\nerror: risk must be between 0 and 5%, got 7\nerror: entry and stop must be different\nerror: point value must be positive\nerror: risk budget $20.00 is less than the risk of one contract $1000.00\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Every problem at once",
+"adv": true,
+"files": [
+"7-join/join.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-join/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(validateAll(\"long\", 4500, 4490, 2))\n\tfmt.Println(\"---\")\n\tfmt.Println(validateAll(\"buy\", -5, 4490, 0))\n\tfmt.Println(\"---\")\n\tfmt.Println(validateAll(\"short\", 4500, 4490, 0))\n}\n"
+},
+{
+"cmd": "go run ./7-join",
+"out": "<nil>\n---\nside must be long or short, got \"buy\"\ncontracts must be positive, got 0\nentry must be positive, got -5\n---\ncontracts must be positive, got 0\nstop 4490 must be above entry 4500 for a short\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Catch the panic",
+"adv": true,
+"files": [
+"8-recover/recover.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-recover/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(safeRun(func() { fmt.Println(\"all good\") }))\n\tfmt.Println(safeRun(func() {\n\t\tvar prices []float64\n\t\tfmt.Println(prices[3])\n\t}))\n\tfmt.Println(safeRun(func() { panic(\"feed disconnected\") }))\n}\n"
+},
+{
+"cmd": "go run ./8-recover",
+"out": "all good\n<nil>\nrecovered: runtime error: index out of range [3] with length 0\nrecovered: feed disconnected\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-strings-strconv",
+"title": "Go - Strings and strconv",
+"dir": "strings_strconv",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Clean symbol",
+"adv": false,
+"files": [
+"0-clean/clean.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-clean/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []string{\"  es \", \"mes\\n\", \"\\tNq\\t\", \"CL\"} {\n\t\tfmt.Printf(\"%q -> %q\\n\", s, cleanSymbol(s))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./0-clean",
+"out": "\"  es \" -> \"ES\"\n\"mes\\n\" -> \"MES\"\n\"\\tNq\\t\" -> \"NQ\"\n\"CL\" -> \"CL\"\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Micro contract",
+"adv": false,
+"files": [
+"1-micro/micro.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-micro/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []string{\"MES\", \"MNQ\", \"MRTY\", \"MCL\", \"ES\", \"M\", \"MXX\", \"MMES\"} {\n\t\tfmt.Println(s, isMicro(s))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./1-micro",
+"out": "MES true\nMNQ true\nMRTY true\nMCL true\nES false\nM false\nMXX false\nMMES false\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Parse a trade line",
+"adv": false,
+"files": [
+"2-trade/parse.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-trade/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Trade struct {\n\tSymbol    string\n\tSide      string\n\tEntry     float64\n\tExit      float64\n\tContracts int\n}\n\nfunc main() {\n\tlines := []string{\n\t\t\"ES, long, 4500.25, 4510.5, 2\",\n\t\t\" mes,SHORT,4500,4490.75,10 \",\n\t\t\"ES, long, 4500\",\n\t\t\"NQ, buy, 18000, 18010, 1\",\n\t\t\"NQ, short, 18k, 18010, 1\",\n\t\t\"NQ, short, 18000, 18010, 1.5\",\n\t}\n\tfor _, l := range lines {\n\t\tt, err := parseTrade(l)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%+v\\n\", t)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./2-trade",
+"out": "{Symbol:ES Side:long Entry:4500.25 Exit:4510.5 Contracts:2}\n{Symbol:MES Side:short Entry:4500 Exit:4490.75 Contracts:10}\nerror: expected 5 fields, got 3\nerror: invalid side \"buy\"\nerror: invalid entry: strconv.ParseFloat: parsing \"18k\": invalid syntax\nerror: invalid contracts: strconv.Atoi: parsing \"1.5\": invalid syntax\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Order command",
+"adv": false,
+"files": [
+"3-order/order.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-order/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Order struct {\n\tAction    string\n\tContracts int\n\tSymbol    string\n\tPrice     float64\n}\n\nfunc main() {\n\tcmds := []string{\n\t\t\"buy 2 ES @ 4500.25\",\n\t\t\"  sell   10  MES  @  4499 \",\n\t\t\"buy 2 ES 4500.25\",\n\t\t\"hold 2 ES @ 4500\",\n\t\t\"buy two ES @ 4500\",\n\t\t\"buy -1 ES @ 4500\",\n\t\t\"sell 1 NQ @ 18,000\",\n\t}\n\tfor _, c := range cmds {\n\t\to, err := parseOrder(c)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%+v\\n\", o)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./3-order",
+"out": "{Action:buy Contracts:2 Symbol:ES Price:4500.25}\n{Action:sell Contracts:10 Symbol:MES Price:4499}\nerror: usage: buy|sell <contracts> <symbol> @ <price>\nerror: unknown action \"hold\"\nerror: invalid contracts \"two\"\nerror: invalid contracts \"-1\"\nerror: invalid price \"18,000\"\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Symbol list",
+"adv": false,
+"files": [
+"4-list/list.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-list/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []string{\"NQ\", \"ES\", \"CL\", \"ES\", \"NQ\"}\n\tfmt.Println(symbolList(s))\n\tfmt.Println(s)\n\tfmt.Println(symbolList(nil))\n}\n"
+},
+{
+"cmd": "go run ./4-list",
+"out": "CL, ES, NQ\n[NQ ES CL ES NQ]\n(none)\n"
+}
+]
+},
+{
+"n": 5,
+"title": "P/L bars",
+"adv": false,
+"files": [
+"5-bar/bar.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-bar/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, p := range []float64{250, -399, 80, 1000, -1000.5} {\n\t\tfmt.Printf(\"%9.2f |%s\\n\", p, bar(p, 100))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./5-bar",
+"out": "   250.00 |++\n  -399.00 |---\n    80.00 |\n  1000.00 |++++++++++\n -1000.50 |----------\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Money",
+"adv": false,
+"files": [
+"6-money/money.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-money/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, x := range []float64{1234.5, -50000, 0.4, 999.999, 1234567.891, -12} {\n\t\tfmt.Println(money(x))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./6-money",
+"out": "$1,234.50\n-$50,000.00\n$0.40\n$1,000.00\n$1,234,567.89\n-$12.00\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Flexible side",
+"adv": false,
+"files": [
+"7-side/side.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-side/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, s := range []string{\"long\", \"BUY\", \" b \", \"L\", \"Sell\", \"short\", \"s\", \"flat\", \"\"} {\n\t\tside, err := parseSide(s)\n\t\tfmt.Printf(\"%q -> %q %v\\n\", s, side, err)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./7-side",
+"out": "\"long\" -> \"long\" <nil>\n\"BUY\" -> \"long\" <nil>\n\" b \" -> \"long\" <nil>\n\"L\" -> \"long\" <nil>\n\"Sell\" -> \"short\" <nil>\n\"short\" -> \"short\" <nil>\n\"s\" -> \"short\" <nil>\n\"flat\" -> \"\" unknown side \"flat\"\n\"\" -> \"\" unknown side \"\"\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Daily report",
+"adv": false,
+"files": [
+"8-report/report.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-report/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Trade struct {\n\tSymbol    string\n\tSide      string\n\tEntry     float64\n\tExit      float64\n\tContracts int\n}\n\nfunc main() {\n\ttrades := []Trade{\n\t\t{Symbol: \"ES\", Side: \"long\", Entry: 4500, Exit: 4510.25, Contracts: 2},\n\t\t{Symbol: \"ES\", Side: \"short\", Entry: 4515, Exit: 4519, Contracts: 1},\n\t\t{Symbol: \"ES\", Side: \"short\", Entry: 4519, Exit: 4508.5, Contracts: 3},\n\t}\n\tfmt.Print(report(trades, 50))\n\tfmt.Print(report(nil, 50))\n}\n"
+},
+{
+"cmd": "go run ./8-report",
+"out": "#1 ES long x2 +1025.00\n#2 ES short x1 -200.00\n#3 ES short x3 +1575.00\nnet +2400.00 over 3 trades\nnet +0.00 over 0 trades\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Journal file",
+"adv": true,
+"files": [
+"9-journal/parse.go",
+"9-journal/journal.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-journal/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Trade struct {\n\tSymbol    string\n\tSide      string\n\tEntry     float64\n\tExit      float64\n\tContracts int\n}\n\nconst journal = `# my journal, Monday\nES, long, 4500.25, 4510.5, 2\n\nmes, short, 4500, 4490.75, 10\nES, long, 4500\n# afternoon\nNQ, short, 18000, abc, 1\nCL, long, 78.5, 78.9, 1\n`\n\nfunc main() {\n\ttrades, errs := parseJournal(journal)\n\tfor _, t := range trades {\n\t\tfmt.Printf(\"%+v\\n\", t)\n\t}\n\tfor _, e := range errs {\n\t\tfmt.Println(\"error:\", e)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./9-journal",
+"out": "{Symbol:ES Side:long Entry:4500.25 Exit:4510.5 Contracts:2}\n{Symbol:MES Side:short Entry:4500 Exit:4490.75 Contracts:10}\n{Symbol:CL Side:long Entry:78.5 Exit:78.9 Contracts:1}\nerror: line 5: expected 5 fields, got 3\nerror: line 7: invalid exit: strconv.ParseFloat: parsing \"abc\": invalid syntax\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-testing",
+"title": "Go - Testing",
+"dir": "unit_testing",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "First test",
+"adv": false,
+"files": [
+"0-first/points_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./0-first",
+"out": "=== RUN   TestMoved\n--- PASS: TestMoved (0.00s)\nPASS\nok  \tunit_testing/0-first\t0.001s\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Table of P/L",
+"adv": false,
+"files": [
+"1-table/pnl_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./1-table",
+"out": "=== RUN   TestPnL\n=== RUN   TestPnL/long_win\n=== RUN   TestPnL/long_loss\n=== RUN   TestPnL/short_win\n=== RUN   TestPnL/short_loss\n=== RUN   TestPnL/flat\n--- PASS: TestPnL (0.00s)\n    --- PASS: TestPnL/long_win (0.00s)\n    --- PASS: TestPnL/long_loss (0.00s)\n    --- PASS: TestPnL/short_win (0.00s)\n    --- PASS: TestPnL/short_loss (0.00s)\n    --- PASS: TestPnL/flat (0.00s)\nPASS\nok  \tunit_testing/1-table\t0.002s\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Catch the bug",
+"adv": false,
+"files": [
+"2-bug/sizing.go",
+"2-bug/sizing_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./2-bug",
+"out": "=== RUN   TestContractsFor\n=== RUN   TestContractsFor/exact\n=== RUN   TestContractsFor/round_down\n=== RUN   TestContractsFor/less_than_one\n=== RUN   TestContractsFor/zero_risk\n--- PASS: TestContractsFor (0.00s)\n    --- PASS: TestContractsFor/exact (0.00s)\n    --- PASS: TestContractsFor/round_down (0.00s)\n    --- PASS: TestContractsFor/less_than_one (0.00s)\n    --- PASS: TestContractsFor/zero_risk (0.00s)\nPASS\nok  \tunit_testing/2-bug\t0.002s\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Floats with a tolerance",
+"adv": false,
+"files": [
+"3-floats/average_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./3-floats",
+"out": "=== RUN   TestAverage\n=== RUN   TestAverage/empty\n=== RUN   TestAverage/one\n=== RUN   TestAverage/closes\n=== RUN   TestAverage/tenths\n--- PASS: TestAverage (0.00s)\n    --- PASS: TestAverage/empty (0.00s)\n    --- PASS: TestAverage/one (0.00s)\n    --- PASS: TestAverage/closes (0.00s)\n    --- PASS: TestAverage/tenths (0.00s)\nPASS\nok  \tunit_testing/3-floats\t0.002s\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Testing errors",
+"adv": false,
+"files": [
+"4-errors/price_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./4-errors",
+"out": "=== RUN   TestParse\n=== RUN   TestParse/valid\n=== RUN   TestParse/empty\n=== RUN   TestParse/letters\n=== RUN   TestParse/zero\n=== RUN   TestParse/negative\n--- PASS: TestParse (0.00s)\n    --- PASS: TestParse/valid (0.00s)\n    --- PASS: TestParse/empty (0.00s)\n    --- PASS: TestParse/letters (0.00s)\n    --- PASS: TestParse/zero (0.00s)\n    --- PASS: TestParse/negative (0.00s)\nPASS\nok  \tunit_testing/4-errors\t0.002s\n"
+}
+]
+},
+{
+"n": 5,
+"title": "TDD: R multiple",
+"adv": false,
+"files": [
+"5-tdd/r.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-tdd/r_test.go",
+"out": "package rmult\n\nimport (\n\t\"math\"\n\t\"testing\"\n)\n\nfunc TestR(t *testing.T) {\n\ttests := []struct {\n\t\tname                     string\n\t\tside                     string\n\t\tentry, stop, exit, wantR float64\n\t}{\n\t\t{\"long 3R\", \"long\", 4500, 4490, 4530, 3},\n\t\t{\"long stopped\", \"long\", 4500, 4490, 4490, -1},\n\t\t{\"short 1.5R\", \"short\", 4500, 4508, 4488, 1.5},\n\t\t{\"short half loss\", \"short\", 4500, 4508, 4504, -0.5},\n\t\t{\"no risk\", \"long\", 4500, 4500, 4510, 0},\n\t}\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tgot := R(tt.side, tt.entry, tt.stop, tt.exit)\n\t\t\tif math.Abs(got-tt.wantR) > 1e-9 {\n\t\t\t\tt.Errorf(\"R(%q, %v, %v, %v) = %v, want %v\", tt.side, tt.entry, tt.stop, tt.exit, got, tt.wantR)\n\t\t\t}\n\t\t})\n\t}\n}\n"
+},
+{
+"cmd": "go test -v ./5-tdd",
+"out": "=== RUN   TestR\n=== RUN   TestR/long_3R\n=== RUN   TestR/long_stopped\n=== RUN   TestR/short_1.5R\n=== RUN   TestR/short_half_loss\n=== RUN   TestR/no_risk\n--- PASS: TestR (0.00s)\n    --- PASS: TestR/long_3R (0.00s)\n    --- PASS: TestR/long_stopped (0.00s)\n    --- PASS: TestR/short_1.5R (0.00s)\n    --- PASS: TestR/short_half_loss (0.00s)\n    --- PASS: TestR/no_risk (0.00s)\nPASS\nok  \tunit_testing/5-tdd\t0.002s\n"
+}
+]
+},
+{
+"n": 6,
+"title": "TDD: max drawdown",
+"adv": false,
+"files": [
+"6-drawdown/drawdown.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-drawdown/drawdown_test.go",
+"out": "package equity\n\nimport \"testing\"\n\nfunc TestMaxDrawdown(t *testing.T) {\n\ttests := []struct {\n\t\tname  string\n\t\tcurve []float64\n\t\twant  float64\n\t}{\n\t\t{\"empty\", nil, 0},\n\t\t{\"only up\", []float64{100, 110, 120}, 0},\n\t\t{\"one dip\", []float64{100, 120, 90, 130}, 30},\n\t\t{\"two dips\", []float64{50000, 50500, 50200, 49800, 50900, 50300}, 700},\n\t\t{\"ends low\", []float64{100, 80, 60}, 40},\n\t}\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tif got := MaxDrawdown(tt.curve); got != tt.want {\n\t\t\t\tt.Errorf(\"MaxDrawdown(%v) = %v, want %v\", tt.curve, got, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}\n"
+},
+{
+"cmd": "go test -v ./6-drawdown",
+"out": "=== RUN   TestMaxDrawdown\n=== RUN   TestMaxDrawdown/empty\n=== RUN   TestMaxDrawdown/only_up\n=== RUN   TestMaxDrawdown/one_dip\n=== RUN   TestMaxDrawdown/two_dips\n=== RUN   TestMaxDrawdown/ends_low\n--- PASS: TestMaxDrawdown (0.00s)\n    --- PASS: TestMaxDrawdown/empty (0.00s)\n    --- PASS: TestMaxDrawdown/only_up (0.00s)\n    --- PASS: TestMaxDrawdown/one_dip (0.00s)\n    --- PASS: TestMaxDrawdown/two_dips (0.00s)\n    --- PASS: TestMaxDrawdown/ends_low (0.00s)\nPASS\nok  \tunit_testing/6-drawdown\t0.002s\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Full coverage",
+"adv": false,
+"files": [
+"7-cover/grade_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -cover ./7-cover",
+"out": "ok  \tunit_testing/7-cover\t0.002s\tcoverage: 100.0% of statements\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Example as documentation",
+"adv": true,
+"files": [
+"8-example/money.go",
+"8-example/money_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./8-example",
+"out": "=== RUN   ExampleMoney\n--- PASS: ExampleMoney (0.00s)\n=== RUN   ExampleMoney_negative\n--- PASS: ExampleMoney_negative (0.00s)\nPASS\nok  \tunit_testing/8-example\t0.002s\n"
+}
+]
+},
+{
+"n": 9,
+"title": "A helper that points at the caller",
+"adv": true,
+"files": [
+"9-helper/pnl.go",
+"9-helper/pnl_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test ./9-helper",
+"out": "--- FAIL: TestHelper (0.00s)\n    pnl_test.go:14: got 500, want 400\nFAIL\nFAIL\tunit_testing/9-helper\t0.002s\nFAIL\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-command-line",
+"title": "Go - Command-line arguments and flags",
+"dir": "command_line",
+"generated": [
+"order",
+"risk",
+"tool",
+"total"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Show the arguments",
+"adv": false,
+"files": [
+"0-args/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-args",
+"out": "0 arguments\n"
+},
+{
+"cmd": "go run ./0-args ES 4500.25 long",
+"out": "3 arguments\n1: ES\n2: 4500.25\n3: long\n"
+},
+{
+"cmd": "go run ./0-args \"two words\" 3",
+"out": "2 arguments\n1: two words\n2: 3\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Add the P/Ls",
+"adv": false,
+"files": [
+"1-total/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o total ./1-total",
+"out": ""
+},
+{
+"cmd": "./total 120 -45.5 300",
+"out": "+374.50\n"
+},
+{
+"cmd": "./total",
+"out": "usage: total <pnl>...\n"
+},
+{
+"cmd": "echo $?",
+"out": "2\n"
+},
+{
+"cmd": "./total 100 abc",
+"out": "error: invalid P/L \"abc\"\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+}
+]
+},
+{
+"n": 2,
+"title": "First flags",
+"adv": false,
+"files": [
+"2-flags/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./2-flags",
+"out": "long 1 ES\n"
+},
+{
+"cmd": "go run ./2-flags -symbol NQ -contracts 3 -side short",
+"out": "short 3 NQ\n"
+},
+{
+"cmd": "go run ./2-flags -contracts=2",
+"out": "long 2 ES\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Usage and bad flags",
+"adv": false,
+"files": [
+"3-usage.sh"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "./3-usage.sh",
+"out": ""
+},
+{
+"cmd": "./order -h",
+"out": "Usage of ./order:\n  -contracts int\n    \tnumber of contracts (default 1)\n  -side string\n    \tlong or short (default \"long\")\n  -symbol string\n    \tcontract symbol (default \"ES\")\n"
+},
+{
+"cmd": "echo $?",
+"out": "0\n"
+},
+{
+"cmd": "./order -size 2",
+"out": "flag provided but not defined: -size\nUsage of ./order:\n  -contracts int\n    \tnumber of contracts (default 1)\n  -side string\n    \tlong or short (default \"long\")\n  -symbol string\n    \tcontract symbol (default \"ES\")\n"
+},
+{
+"cmd": "echo $?",
+"out": "2\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Required entry",
+"adv": false,
+"files": [
+"4-required/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o risk ./4-required",
+"out": ""
+},
+{
+"cmd": "./risk -entry 4500 -stop 4490.5",
+"out": "risk: 9.50 points\n"
+},
+{
+"cmd": "./risk -entry 4500",
+"out": "error: -entry and -stop are required\nusage: risk -entry <price> -stop <price>\n"
+},
+{
+"cmd": "echo $?",
+"out": "2\n"
+},
+{
+"cmd": "./risk -entry 4500 -stop 4500",
+"out": "error: entry and stop must be different\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+},
+{
+"cmd": "./risk -h",
+"out": "usage: risk -entry <price> -stop <price>\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Flags and positional arguments",
+"adv": false,
+"files": [
+"5-positional/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./5-positional 4500:4510 4510:4502.25",
+"out": "4500:4510 +500.00\n4510:4502.25 -387.50\ntotal +112.50\n"
+},
+{
+"cmd": "go run ./5-positional -pv 5 4500:4510 4510:4502.25",
+"out": "4500:4510 +50.00\n4510:4502.25 -38.75\ntotal +11.25\n"
+},
+{
+"cmd": "go run ./5-positional -pv 5 4500-4510",
+"out": "error: bad trade \"4500-4510\"\nexit status 1\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Read from a pipe",
+"adv": false,
+"files": [
+"6-stdin/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "printf '120\\n-45.5\\n\\n300\\n' | go run ./6-stdin",
+"out": "trades: 3\ntotal: +374.50\naverage: +124.83\n"
+},
+{
+"cmd": "printf '100\\nabc\\n-20\\n' | go run ./6-stdin",
+"out": "line 2: invalid P/L \"abc\"\ntrades: 2\ntotal: +80.00\naverage: +40.00\n"
+},
+{
+"cmd": "printf '' | go run ./6-stdin",
+"out": "no trades\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Risk from the environment",
+"adv": false,
+"files": [
+"7-env/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./7-env",
+"out": "risk 1.00% of 50000.00 = $500.00\n"
+},
+{
+"cmd": "RISK_PCT=0.5 go run ./7-env -balance 100000",
+"out": "risk 0.50% of 100000.00 = $500.00\n"
+},
+{
+"cmd": "RISK_PCT=7 go run ./7-env",
+"out": "error: RISK_PCT must be a number in (0, 5], got \"7\"\nexit status 1\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Subcommands",
+"adv": true,
+"files": [
+"8-sub/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o tool ./8-sub",
+"out": ""
+},
+{
+"cmd": "./tool pnl -side short -entry 4500 -exit 4490 -n 2",
+"out": "P/L: +1000.00\n"
+},
+{
+"cmd": "./tool rr -entry 4500 -stop 4490 -target 4525",
+"out": "R:R = 2.50\n"
+},
+{
+"cmd": "./tool",
+"out": "usage: tool <pnl|rr> [flags]\n"
+},
+{
+"cmd": "./tool size",
+"out": "usage: tool <pnl|rr> [flags]\n"
+},
+{
+"cmd": "echo $?",
+"out": "2\n"
+}
+]
+}
+]
+},
+{
+"slug": "project-1-position-sizer",
+"title": "Project 1 - Position size calculator",
+"dir": "position_sizer",
+"generated": [
+"sizer"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Module and README",
+"adv": false,
+"files": [
+"go.mod",
+"README.md"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat go.mod",
+"out": "module position_sizer\n\ngo 1.22\n"
+},
+{
+"cmd": "head -n 1 README.md",
+"out": "# position_sizer\n"
+},
+{
+"cmd": "ls -d */",
+"out": "report/\nsizing/\ntests/\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Contract specs",
+"adv": false,
+"files": [
+"sizing/contract.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/1/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\n\t\"position_sizer/sizing\"\n)\n\nfunc main() {\n\tfor _, s := range []string{\"ES\", \" mcl \", \"Gc\", \"BTC\"} {\n\t\tc, err := sizing.Lookup(s)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err, errors.Is(err, sizing.ErrUnknownSymbol))\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%+v\\n\", c)\n\t}\n\tfmt.Println(sizing.Symbols())\n}\n"
+},
+{
+"cmd": "go run ./tests/1",
+"out": "{Symbol:ES PointValue:50 TickSize:0.25}\n{Symbol:MCL PointValue:100 TickSize:0.01}\n{Symbol:GC PointValue:100 TickSize:0.1}\nerror: \"BTC\": unknown symbol true\n[CL ES GC MCL MES MGC MNQ MYM NQ YM]\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Risk per contract",
+"adv": false,
+"files": [
+"sizing/risk.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/2/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"position_sizer/sizing\"\n)\n\nfunc main() {\n\tes, _ := sizing.Lookup(\"ES\")\n\tcl, _ := sizing.Lookup(\"CL\")\n\tfor _, c := range []struct {\n\t\tcontract    sizing.Contract\n\t\tentry, stop float64\n\t}{{es, 4500, 4490}, {es, 4500, 4506.25}, {cl, 78.5, 78.1}, {es, 4500, 4500}, {cl, -1, 78}} {\n\t\tr, err := sizing.RiskPerContract(c.contract, c.entry, c.stop)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%s %v -> %v: $%.2f\\n\", c.contract.Symbol, c.entry, c.stop, r)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/2",
+"out": "ES 4500 -> 4490: $500.00\nES 4500 -> 4506.25: $312.50\nCL 78.5 -> 78.1: $400.00\nerror: invalid input: entry and stop must be different\nerror: invalid input: entry and stop must be positive\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Size a position",
+"adv": false,
+"files": [
+"sizing/size.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/3/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"position_sizer/sizing\"\n)\n\nfunc main() {\n\treqs := []sizing.Request{\n\t\t{Symbol: \"ES\", Balance: 50000, RiskPct: 1, Entry: 4500, Stop: 4490},\n\t\t{Symbol: \"mes\", Balance: 50000, RiskPct: 0.5, Entry: 4500, Stop: 4510},\n\t\t{Symbol: \"CL\", Balance: 100000, RiskPct: 2, Entry: 78.5, Stop: 78.1},\n\t\t{Symbol: \"ES\", Balance: 2000, RiskPct: 1, Entry: 4500, Stop: 4400},\n\t\t{Symbol: \"ES\", Balance: 50000, RiskPct: 10, Entry: 4500, Stop: 4490},\n\t\t{Symbol: \"ES\", Balance: -5, RiskPct: 1, Entry: 4500, Stop: 4490},\n\t\t{Symbol: \"XX\", Balance: 50000, RiskPct: 1, Entry: 4500, Stop: 4490},\n\t}\n\tfor _, req := range reqs {\n\t\tr, err := sizing.Size(req)\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%s %s x%d | budget %.2f | per contract %.2f | total %.2f | 2R at %.2f\\n\",\n\t\t\tr.Contract.Symbol, r.Side, r.Contracts, r.RiskBudget, r.RiskPerContract, r.TotalRisk(), r.Target(2))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/3",
+"out": "ES long x1 | budget 500.00 | per contract 500.00 | total 500.00 | 2R at 4520.00\nMES short x5 | budget 250.00 | per contract 50.00 | total 250.00 | 2R at 4480.00\nCL long x4 | budget 2000.00 | per contract 400.00 | total 1600.00 | 2R at 79.30\nerror: risk budget too small for one contract: budget $20.00 < risk of one contract $5000.00\nerror: invalid input: risk must be in (0, 5]%, got 10\nerror: invalid input: balance must be positive\nerror: \"XX\": unknown symbol\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Test the sizing package",
+"adv": false,
+"files": [
+"sizing/sizing_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -cover ./sizing",
+"out": "ok  \tposition_sizer/sizing\t0.005s\tcoverage: 100.0% of statements\n"
+},
+{
+"cmd": "go vet ./...",
+"out": ""
+}
+]
+},
+{
+"n": 5,
+"title": "The report",
+"adv": false,
+"files": [
+"report/report.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/5/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"position_sizer/report\"\n\t\"position_sizer/sizing\"\n)\n\nfunc main() {\n\tfmt.Println(report.Number(4500), report.Number(-1234.5), report.Number(1234567.891), report.Number(0.5))\n\tfmt.Println(report.Money(50000), report.Money(-1234.5))\n\tr, _ := sizing.Size(sizing.Request{Symbol: \"NQ\", Balance: 100000, RiskPct: 0.75, Entry: 18000, Stop: 18030})\n\tfmt.Print(report.Render(r))\n}\n"
+},
+{
+"cmd": "go run ./tests/5",
+"out": "4,500.00 -1,234.50 1,234,567.89 0.50\n$50,000.00 -$1,234.50\nSymbol:          NQ ($20.00/point, tick 0.25)\nSide:            short\nEntry:           18,000.00\nStop:            18,030.00 (30.00 points)\nRisk budget:     $750.00 (0.75% of $100,000.00)\nRisk/contract:   $600.00\nContracts:       1\nTotal risk:      $600.00 (0.60%)\nTargets:         1R 17,970.00 | 2R 17,940.00 | 3R 17,910.00\n"
+}
+]
+},
+{
+"n": 6,
+"title": "The CLI",
+"adv": false,
+"files": [
+"main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o sizer .",
+"out": ""
+},
+{
+"cmd": "./sizer -entry 4500 -stop 4490",
+"out": "Symbol:          ES ($50.00/point, tick 0.25)\nSide:            long\nEntry:           4,500.00\nStop:            4,490.00 (10.00 points)\nRisk budget:     $500.00 (1.00% of $50,000.00)\nRisk/contract:   $500.00\nContracts:       1\nTotal risk:      $500.00 (1.00%)\nTargets:         1R 4,510.00 | 2R 4,520.00 | 3R 4,530.00\n"
+},
+{
+"cmd": "./sizer -symbol nq -entry 18000 -stop 18030 -balance 100000 -risk 0.75",
+"out": "Symbol:          NQ ($20.00/point, tick 0.25)\nSide:            short\nEntry:           18,000.00\nStop:            18,030.00 (30.00 points)\nRisk budget:     $750.00 (0.75% of $100,000.00)\nRisk/contract:   $600.00\nContracts:       1\nTotal risk:      $600.00 (0.60%)\nTargets:         1R 17,970.00 | 2R 17,940.00 | 3R 17,910.00\n"
+},
+{
+"cmd": "./sizer -symbol BTC -entry 1 -stop 2",
+"out": "error: \"BTC\": unknown symbol\nknown symbols: CL, ES, GC, MCL, MES, MGC, MNQ, MYM, NQ, YM\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+},
+{
+"cmd": "./sizer -entry 4500 -stop 4400 -balance 2000",
+"out": "error: risk budget too small for one contract: budget $20.00 < risk of one contract $5000.00\n"
+},
+{
+"cmd": "./sizer -stop 4490 2>&1 | head -n 2",
+"out": "error: -entry and -stop are required\nUsage of ./sizer:\n"
+},
+{
+"cmd": "./sizer -stop 4490 2>/dev/null",
+"out": ""
+},
+{
+"cmd": "echo $?",
+"out": "2\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Maximum contracts",
+"adv": false,
+"files": [
+"sizing/size.go",
+"main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o sizer .",
+"out": ""
+},
+{
+"cmd": "./sizer -symbol MES -entry 4500 -stop 4490 -risk 2 -max 15",
+"out": "Symbol:          MES ($5.00/point, tick 0.25)\nSide:            long\nEntry:           4,500.00\nStop:            4,490.00 (10.00 points)\nRisk budget:     $1,000.00 (2.00% of $50,000.00)\nRisk/contract:   $50.00\nContracts:       15 (capped by max 15)\nTotal risk:      $750.00 (1.50%)\nTargets:         1R 4,510.00 | 2R 4,520.00 | 3R 4,530.00\n"
+},
+{
+"cmd": "./sizer -symbol MES -entry 4500 -stop 4490 -max 50",
+"out": "Symbol:          MES ($5.00/point, tick 0.25)\nSide:            long\nEntry:           4,500.00\nStop:            4,490.00 (10.00 points)\nRisk budget:     $500.00 (1.00% of $50,000.00)\nRisk/contract:   $50.00\nContracts:       10\nTotal risk:      $500.00 (1.00%)\nTargets:         1R 4,510.00 | 2R 4,520.00 | 3R 4,530.00\n"
+},
+{
+"cmd": "./sizer -entry 4500 -stop 4490 -max -1",
+"out": "error: -max cannot be negative\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Batch mode",
+"adv": true,
+"files": [
+"main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o sizer .",
+"out": ""
+},
+{
+"cmd": "printf 'ES 4500 4490\\nmes 4500 4510\\n\\nNQ 18000\\nCL 78.50 78.10\\nGC abc 2000\\nNQ 18000 18010\\n' | ./sizer -batch -balance 100000 -risk 0.5",
+"out": "ES long 4,500.00 -> 4,490.00: 1 contracts, risk $500.00\nMES short 4,500.00 -> 4,510.00: 10 contracts, risk $500.00\nline 4: expected \"SYMBOL ENTRY STOP\"\nCL long 78.50 -> 78.10: 1 contracts, risk $400.00\nline 6: invalid number\nNQ short 18,000.00 -> 18,010.00: 2 contracts, risk $400.00\n"
+},
+{
+"cmd": "echo $?",
+"out": "1\n"
+}
+]
+},
+{
+"n": 9,
+"title": "README and rebuild",
+"adv": true,
+"files": [
+"README.md"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o sizer . && ./sizer -h",
+"out": "Usage of ./sizer:\n  -balance float\n    \taccount balance in $ (default 50000)\n  -batch\n    \tread \"SYMBOL ENTRY STOP\" lines from stdin\n  -entry float\n    \tentry price (required)\n  -max int\n    \tmaximum contracts allowed (0 = no limit)\n  -risk float\n    \trisk per trade in % of balance (default 1)\n  -stop float\n    \tstop price (required)\n  -symbol string\n    \tcontract symbol (default \"ES\")\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-packages-modules",
+"title": "Go - Packages and modules",
+"dir": "packages_modules",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Your first package",
+"adv": false,
+"files": [
+"money/money.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/0/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/money\"\n)\n\nfunc main() {\n\tfmt.Println(money.Format(1234.5))\n\tfmt.Println(money.Format(-50000))\n\tfmt.Println(money.Format(0.4))\n}\n"
+},
+{
+"cmd": "go run ./cmd/0",
+"out": "$1,234.50\n-$50,000.00\n$0.40\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Private helpers",
+"adv": false,
+"files": [
+"money/money.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/1/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/money\"\n)\n\nfunc main() {\n\tfmt.Println(money.Number(4500.25), money.Format(1234567.891))\n}\n"
+},
+{
+"cmd": "go run ./cmd/1",
+"out": "4,500.25 $1,234,567.89\n"
+}
+]
+},
+{
+"n": 2,
+"title": "A package with a constructor",
+"adv": false,
+"files": [
+"trade/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/2/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/trade\"\n)\n\nfunc main() {\n\tt, err := trade.New(7, \"ES\", trade.Long, 4500, 4510.5, 2, 50)\n\tfmt.Println(t.ID(), t.Symbol, t.PnL(), err)\n\t_, err = trade.New(8, \"ES\", \"buy\", 4500, 4510, 1, 50)\n\tfmt.Println(err)\n\t_, err = trade.New(0, \"ES\", trade.Short, 4500, 4510, 1, 50)\n\tfmt.Println(err)\n\t_, err = trade.New(9, \"ES\", trade.Short, 4500, 4510, 0, 50)\n\tfmt.Println(err)\n}\n"
+},
+{
+"cmd": "go run ./cmd/2",
+"out": "7 ES 1050 <nil>\ntrade: invalid side \"buy\"\ntrade: invalid id\ntrade: qty must be positive\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Packages using packages",
+"adv": false,
+"files": [
+"stats/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/3/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/money\"\n\t\"packages_modules/stats\"\n\t\"packages_modules/trade\"\n)\n\nfunc main() {\n\ta, _ := trade.New(1, \"ES\", trade.Long, 4500, 4510, 1, 50)\n\tb, _ := trade.New(2, \"NQ\", trade.Short, 18000, 18020, 1, 20)\n\tc, _ := trade.New(3, \"MES\", trade.Short, 4520, 4500, 4, 5)\n\ts := stats.Summarize([]trade.Trade{a, b, c})\n\tfmt.Printf(\"%d trades, %d wins (%.1f%%), net %s\\n\", s.Count, s.Wins, s.WinRate, money.Format(s.Net))\n\tfmt.Printf(\"%+v\\n\", stats.Summarize(nil))\n}\n"
+},
+{
+"cmd": "go run ./cmd/3",
+"out": "3 trades, 2 wins (66.7%), net $500.00\n{Count:0 Wins:0 Net:0 WinRate:0}\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Documentation",
+"adv": false,
+"files": [
+"money/money.go",
+"trade/trade.go",
+"stats/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go doc ./trade",
+"out": "package trade // import \"packages_modules/trade\"\n\nPackage trade defines a closed futures trade and how to create a valid one.\n\ntype Side string\n    const Long Side = \"long\" ...\ntype Trade struct{ ... }\n    func New(id int, symbol string, side Side, entry, exit float64, qty int, ...) (Trade, error)\n"
+},
+{
+"cmd": "go doc ./money.Format",
+"out": "package money // import \"packages_modules/money\"\n\nfunc Format(x float64) string\n    Format returns x with 2 decimals, thousands separators and a dollar sign.\n\n"
+}
+]
+},
+{
+"n": 5,
+"title": "internal",
+"adv": false,
+"files": [
+"internal/idgen/idgen.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/5/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/internal/idgen\"\n\t\"packages_modules/trade\"\n)\n\nfunc main() {\n\tvar ids idgen.Generator\n\tfor _, sym := range []string{\"ES\", \"NQ\", \"CL\"} {\n\t\tt, _ := trade.New(ids.Next(), sym, trade.Long, 100, 101, 1, 1)\n\t\tfmt.Println(t.ID(), t.Symbol)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./cmd/5",
+"out": "1 ES\n2 NQ\n3 CL\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Initialisation order",
+"adv": false,
+"files": [
+"config/config.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat cmd/6/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"packages_modules/config\"\n)\n\nfunc main() {\n\tfmt.Println(\"main: start\")\n\tfmt.Println(\"main:\", config.Version, config.Loaded)\n}\n"
+},
+{
+"cmd": "go run ./cmd/6",
+"out": "config: load\nconfig: init\nmain: start\nmain: 1.0.0 true\n"
+}
+]
+},
+{
+"n": 7,
+"title": "See the whole module",
+"adv": false,
+"files": [
+"go.mod"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build ./...",
+"out": ""
+},
+{
+"cmd": "go vet ./...",
+"out": ""
+},
+{
+"cmd": "go list ./...",
+"out": "packages_modules/cmd/0\npackages_modules/cmd/1\npackages_modules/cmd/2\npackages_modules/cmd/3\npackages_modules/cmd/5\npackages_modules/cmd/6\npackages_modules/config\npackages_modules/internal/idgen\npackages_modules/money\npackages_modules/stats\npackages_modules/trade\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-json",
+"title": "Go - JSON and files",
+"dir": "json_files",
+"generated": [
+"journal.json"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Trade to JSON",
+"adv": false,
+"files": [
+"0-marshal/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-marshal/main.go",
+"out": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tt := Trade{ID: 1, Symbol: \"ES\", Side: \"long\", Entry: 4500.25, Exit: 4510.5, Qty: 2, AccountID: \"LUC-001\"}\n\tb, err := json.Marshal(t)\n\tfmt.Println(string(b), err)\n\tt.Notes = \"breakout\"\n\tb, _ = json.Marshal(t)\n\tfmt.Println(string(b))\n}\n"
+},
+{
+"cmd": "go run ./0-marshal",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500.25,\"exit\":4510.5,\"qty\":2} <nil>\n{\"id\":1,\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500.25,\"exit\":4510.5,\"qty\":2,\"notes\":\"breakout\"}\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Pretty print",
+"adv": false,
+"files": [
+"1-pretty/pretty.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-pretty/main.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Contract struct {\n\tSymbol     string  `json:\"symbol\"`\n\tPointValue float64 `json:\"point_value\"`\n}\n\nfunc main() {\n\ts, _ := pretty(Contract{Symbol: \"ES\", PointValue: 50})\n\tfmt.Println(s)\n\ts, _ = pretty([]int{1, 2})\n\tfmt.Println(s)\n\ts, _ = pretty(map[string]float64{\"ES\": 50, \"MES\": 5})\n\tfmt.Println(s)\n}\n"
+},
+{
+"cmd": "go run ./1-pretty",
+"out": "{\n  \"symbol\": \"ES\",\n  \"point_value\": 50\n}\n[\n  1,\n  2\n]\n{\n  \"ES\": 50,\n  \"MES\": 5\n}\n"
+}
+]
+},
+{
+"n": 2,
+"title": "JSON to trade",
+"adv": false,
+"files": [
+"2-unmarshal/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-unmarshal/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tinputs := []string{\n\t\t`{\"id\": 3, \"symbol\": \"NQ\", \"side\": \"short\", \"entry\": 18000, \"exit\": 17980.5, \"qty\": 1, \"notes\": \"fade\"}`,\n\t\t`{\"symbol\": \"ES\", \"side\": \"long\", \"qty\": 1, \"colour\": \"red\"}`,\n\t\t`{\"symbol\": \"\", \"side\": \"long\", \"qty\": 1}`,\n\t\t`{\"symbol\": \"ES\", \"side\": \"buy\", \"qty\": 1}`,\n\t\t`{\"symbol\": \"ES\", \"side\": \"long\", \"qty\": 0}`,\n\t\t`{\"symbol\": \"ES\", \"qty\": \"two\"}`,\n\t\t`{\"symbol\": \"ES\",`,\n\t}\n\tfor _, in := range inputs {\n\t\tt, err := parseTrade([]byte(in))\n\t\tif err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%+v\\n\", t)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./2-unmarshal",
+"out": "{ID:3 Symbol:NQ Side:short Entry:18000 Exit:17980.5 Qty:1 Notes:fade AccountID:}\n{ID:0 Symbol:ES Side:long Entry:0 Exit:0 Qty:1 Notes: AccountID:}\nerror: missing symbol\nerror: invalid side \"buy\"\nerror: qty must be positive\nerror: decode trade: json: cannot unmarshal string into Go struct field Trade.qty of type int\nerror: decode trade: unexpected end of JSON input\n"
+}
+]
+},
+{
+"n": 3,
+"title": "A day of trades",
+"adv": false,
+"files": [
+"3-array/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-array/day.json",
+"out": "[\n  {\"id\": 1, \"symbol\": \"ES\", \"side\": \"long\", \"entry\": 4500, \"exit\": 4510.25, \"qty\": 2},\n  {\"id\": 2, \"symbol\": \"ES\", \"side\": \"short\", \"entry\": 4515, \"exit\": 4519, \"qty\": 1},\n  {\"id\": 3, \"symbol\": \"ES\", \"side\": \"short\", \"entry\": 4519, \"exit\": 4508.5, \"qty\": 3, \"notes\": \"news\"}\n]\n"
+},
+{
+"cmd": "cat 3-array/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttrades, err := loadTrades(\"3-array/day.json\")\n\tfmt.Println(len(trades), err)\n\tfmt.Printf(\"net %+.2f\\n\", netPnL(trades, 50))\n\t_, err = loadTrades(\"3-array/nope.json\")\n\tfmt.Println(err)\n\t_, err = loadTrades(\"3-array/main.go\")\n\tfmt.Println(err)\n}\n"
+},
+{
+"cmd": "go run ./3-array",
+"out": "3 <nil>\nnet +2400.00\nread 3-array/nope.json: open 3-array/nope.json: no such file or directory\ndecode 3-array/main.go: invalid character 'p' looking for beginning of value\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Strict decoding",
+"adv": false,
+"files": [
+"4-strict/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "echo '{\"id\":1,\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510,\"qty\":1}' | go run ./4-strict",
+"out": "{ID:1 Symbol:ES Side:long Entry:4500 Exit:4510 Qty:1 Notes: AccountID:}\n"
+},
+{
+"cmd": "echo '{\"id\":1,\"symbol\":\"ES\",\"sid\":\"long\"}' | go run ./4-strict",
+"out": "error: json: unknown field \"sid\"\nexit status 1\n"
+},
+{
+"cmd": "echo '{\"id\":\"one\"}' | go run ./4-strict",
+"out": "error: json: cannot unmarshal string into Go struct field Trade.id of type int\nexit status 1\n"
+},
+{
+"cmd": "echo '{\"id\":1,' | go run ./4-strict",
+"out": "error: unexpected EOF\nexit status 1\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Stream out",
+"adv": false,
+"files": [
+"5-encoder/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./5-encoder",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510,\"qty\":1}\n{\"id\":2,\"symbol\":\"NQ\",\"side\":\"short\",\"entry\":18000,\"exit\":17990,\"qty\":2,\"notes\":\"lunch fade\"}\n{\"id\":3,\"symbol\":\"CL\",\"side\":\"long\",\"entry\":78.5,\"exit\":78.1,\"qty\":1}\n"
+},
+{
+"cmd": "go run ./5-encoder | wc -l",
+"out": "3\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Timestamps",
+"adv": false,
+"files": [
+"6-time/fill.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-time/main.go",
+"out": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tf := Fill{Symbol: \"ES\", Price: 4500.25, OpenedAt: time.Date(2026, 11, 30, 14, 30, 5, 0, time.UTC)}\n\tb, _ := json.Marshal(f)\n\tfmt.Println(string(b))\n\tvar g Fill\n\terr := json.Unmarshal([]byte(`{\"symbol\":\"NQ\",\"price\":18000,\"opened_at\":\"2026-12-01T09:31:00Z\"}`), &g)\n\tfmt.Println(describe(g), err)\n\terr = json.Unmarshal([]byte(`{\"opened_at\":\"yesterday\"}`), &g)\n\tfmt.Println(err)\n}\n"
+},
+{
+"cmd": "go run ./6-time",
+"out": "{\"symbol\":\"ES\",\"price\":4500.25,\"opened_at\":\"2026-11-30T14:30:05Z\"}\nNQ @ 18000.00 on 2026-12-01 at 09:31 UTC <nil>\nparsing time \"yesterday\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"yesterday\" as \"2006\"\n"
+}
+]
+},
+{
+"n": 7,
+"title": "A Side that validates itself",
+"adv": false,
+"files": [
+"7-custom/side.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-custom/main.go",
+"out": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfor _, in := range []string{\n\t\t`{\"symbol\":\"ES\",\"side\":\"long\",\"qty\":1}`,\n\t\t`{\"symbol\":\"ES\",\"side\":\"SHORT\",\"qty\":2}`,\n\t\t`{\"symbol\":\"ES\",\"side\":\"buy\",\"qty\":1}`,\n\t\t`{\"symbol\":\"ES\",\"side\":1,\"qty\":1}`,\n\t} {\n\t\tvar o Order\n\t\terr := json.Unmarshal([]byte(in), &o)\n\t\tfmt.Printf(\"%+v %v\\n\", o, err)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./7-custom",
+"out": "{Symbol:ES Side:long Qty:1} <nil>\n{Symbol:ES Side:short Qty:2} <nil>\n{Symbol:ES Side: Qty:0} invalid side \"buy\"\n{Symbol:ES Side: Qty:0} json: cannot unmarshal number into Go struct field Order.side of type string\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Save and load the journal",
+"adv": false,
+"files": [
+"8-file/journal.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "rm -f journal.json",
+"out": ""
+},
+{
+"cmd": "cat 8-file/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttrades, err := load(\"journal.json\")\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tfmt.Println(\"loaded\", len(trades), \"trades\")\n\ttrades = append(trades, Trade{ID: len(trades) + 1, Symbol: \"ES\", Side: \"long\", Entry: 4500, Exit: 4505, Qty: 1})\n\tif err := save(\"journal.json\", trades); err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tfmt.Println(\"saved\", len(trades), \"trades\")\n}\n"
+},
+{
+"cmd": "go run ./8-file",
+"out": "loaded 0 trades\nsaved 1 trades\n"
+},
+{
+"cmd": "cat journal.json",
+"out": "[\n  {\n    \"id\": 1,\n    \"symbol\": \"ES\",\n    \"side\": \"long\",\n    \"entry\": 4500,\n    \"exit\": 4505,\n    \"qty\": 1\n  }\n]\n"
+},
+{
+"cmd": "go run ./8-file",
+"out": "loaded 1 trades\nsaved 2 trades\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Unknown shape",
+"adv": true,
+"files": [
+"9-any/describe.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-any/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Print(describe([]byte(`{\"type\":\"fill\",\"price\":4500.25,\"partial\":false,\"tags\":[\"a\",\"b\"],\"meta\":{\"venue\":\"CME\"},\"ref\":null}`)))\n\tfmt.Print(describe([]byte(`{\"oops\"`)))\n}\n"
+},
+{
+"cmd": "go run ./9-any",
+"out": "meta: object map[venue:CME]\npartial: bool false\nprice: number 4500.25\nref: null <nil>\ntags: list [a b]\ntype: text fill\ninvalid: unexpected end of JSON input\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-http-servers",
+"title": "Go - HTTP servers with net/http",
+"dir": "http_servers",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Hello server",
+"adv": false,
+"files": [
+"0-hello/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./0-hello",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/",
+"out": "Hello, trader!\n"
+},
+{
+"cmd": "curl -s localhost:8080/nope",
+"out": "404 page not found\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Health check",
+"adv": false,
+"files": [
+"1-health/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./1-health",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/health",
+"out": "ok\n"
+},
+{
+"cmd": "curl -s -o /dev/null -w '%{http_code}\\n' -X POST localhost:8080/health",
+"out": "405\n"
+},
+{
+"cmd": "curl -s -o /dev/null -w '%{http_code}\\n' localhost:8080/healthz",
+"out": "404\n"
+}
+]
+},
+{
+"n": 2,
+"title": "P/L from the query string",
+"adv": false,
+"files": [
+"2-query/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./2-query",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s 'localhost:8080/pnl?entry=4500&exit=4510'",
+"out": "P/L: +500.00\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/pnl?side=short&entry=4500&exit=4490.5&pv=5&qty=4'",
+"out": "P/L: +190.00\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/pnl?entry=4500'",
+"out": "invalid exit\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' 'localhost:8080/pnl?side=flat&entry=1&exit=2'",
+"out": "invalid side\n400\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Contracts by path",
+"adv": false,
+"files": [
+"3-path/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./3-path",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/contracts/ES",
+"out": "{\"symbol\":\"ES\",\"point_value\":50,\"tick_size\":0.25}\n"
+},
+{
+"cmd": "curl -s localhost:8080/contracts/mnq",
+"out": "{\"symbol\":\"MNQ\",\"point_value\":2,\"tick_size\":0.25}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/contracts/BTC",
+"out": "{\"error\":\"unknown symbol \\\"BTC\\\"\"}\n404\n"
+},
+{
+"cmd": "curl -s -o /dev/null -w '%{content_type}\\n' localhost:8080/contracts/ES",
+"out": "application/json\n"
+}
+]
+},
+{
+"n": 4,
+"title": "POST a JSON body",
+"adv": false,
+"files": [
+"4-post/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./4-post",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -X POST localhost:8080/size -d '{\"balance\":50000,\"risk_pct\":1,\"entry\":4500,\"stop\":4490,\"point_value\":50}'",
+"out": "{\"contracts\":1,\"risk_per_contract\":500,\"total_risk\":500}\n"
+},
+{
+"cmd": "curl -s localhost:8080/size -d '{\"balance\":50000,\"risk_pct\":1,\"entry\":4500,\"stop\":4510,\"point_value\":5}'",
+"out": "{\"contracts\":10,\"risk_per_contract\":50,\"total_risk\":500}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/size -d '{\"balance\":50000,'",
+"out": "{\"error\":\"invalid JSON\"}\n400\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/size -d '{\"balance\":50000,\"risk_pct\":9,\"entry\":4500,\"stop\":4490,\"point_value\":50}'",
+"out": "{\"error\":\"risk_pct must be in (0, 5]\"}\n422\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/size -d '{\"balance\":2000,\"risk_pct\":1,\"entry\":4500,\"stop\":4400,\"point_value\":50}'",
+"out": "{\"error\":\"risk too small for one contract\"}\n422\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Logging middleware",
+"adv": false,
+"files": [
+"5-logging/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./5-logging",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/contracts/ES > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s localhost:8080/contracts/XX > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -X DELETE localhost:8080/contracts/ES > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s localhost:8080/ > /dev/null",
+"out": ""
+}
+]
+},
+{
+"n": 6,
+"title": "JSON everywhere",
+"adv": false,
+"files": [
+"6-json404/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./6-json404",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/health",
+"out": "{\"status\":\"ok\"}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/does/not/exist",
+"out": "{\"error\":\"not found\"}\n404\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/",
+"out": "{\"error\":\"not found\"}\n404\n"
+}
+]
+},
+{
+"n": 7,
+"title": "A Go client",
+"adv": false,
+"files": [
+"7-client/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./3-path",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "go run ./7-client ES mnq BTC",
+"out": "ES: $50.00/point\nMNQ: $2.00/point\nBTC: unknown symbol \"BTC\"\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Recover middleware",
+"adv": true,
+"files": [
+"8-recover/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./8-recover",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/boom",
+"out": "{\"error\":\"internal error\"}\n500\n"
+},
+{
+"cmd": "curl -s localhost:8080/health",
+"out": "{\"status\":\"ok\"}\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-rest-api",
+"title": "Go - RESTful API",
+"dir": "rest_api",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "The model",
+"adv": false,
+"files": [
+"alerts/model.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v -run TestValidate ./alerts",
+"out": "=== RUN   TestValidate\n=== RUN   TestValidate/valid\n=== RUN   TestValidate/empty\n=== RUN   TestValidate/long_note\n--- PASS: TestValidate (0.00s)\n    --- PASS: TestValidate/valid (0.00s)\n    --- PASS: TestValidate/empty (0.00s)\n    --- PASS: TestValidate/long_note (0.00s)\nPASS\nok  \trest_api/alerts\t0.004s\n"
+}
+]
+},
+{
+"n": 1,
+"title": "A safe store",
+"adv": false,
+"files": [
+"alerts/store.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -race -run TestStore -v ./alerts",
+"out": "=== RUN   TestStore\n--- PASS: TestStore (0.00s)\nPASS\nok  \trest_api/alerts\t1.013s\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Create",
+"adv": false,
+"files": [
+"alerts/handlers.go",
+"alerts/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -si -X POST localhost:8080/alerts -d '{\"symbol\":\"es\",\"direction\":\"above\",\"price\":4600}' | grep -v Date",
+"out": "HTTP/1.1 201 Created\nContent-Type: application/json\nLocation: /alerts/1\nContent-Length: 56\n\n{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"NQ\",\"direction\":\"BELOW\",\"price\":17500,\"note\":\"support\"}'",
+"out": "{\"id\":2,\"symbol\":\"NQ\",\"direction\":\"below\",\"price\":17500,\"note\":\"support\"}\n201\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":'",
+"out": "{\"error\":\"invalid JSON\"}\n400\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Validation errors",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"\",\"direction\":\"sideways\",\"price\":-1}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"direction\":\"must be above or below\",\"price\":\"must be positive\",\"symbol\":\"required\"}}\n422\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":0}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"price\":\"must be positive\"}}\n422\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Read one",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/alerts/1",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}\n200\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/alerts/2",
+"out": "{\"error\":\"alert not found\"}\n404\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/alerts/abc",
+"out": "{\"error\":\"invalid id\"}\n400\n"
+}
+]
+},
+{
+"n": 5,
+"title": "List, filter, paginate",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"below\",\"price\":4400}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"NQ\",\"direction\":\"above\",\"price\":18500}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4650}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s localhost:8080/alerts",
+"out": "{\"alerts\":[{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600},{\"id\":2,\"symbol\":\"ES\",\"direction\":\"below\",\"price\":4400},{\"id\":3,\"symbol\":\"NQ\",\"direction\":\"above\",\"price\":18500},{\"id\":4,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4650}],\"count\":4}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/alerts?symbol=es&direction=above'",
+"out": "{\"alerts\":[{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600},{\"id\":4,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4650}],\"count\":2}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/alerts?limit=2&offset=1'",
+"out": "{\"alerts\":[{\"id\":2,\"symbol\":\"ES\",\"direction\":\"below\",\"price\":4400},{\"id\":3,\"symbol\":\"NQ\",\"direction\":\"above\",\"price\":18500}],\"count\":4}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/alerts?symbol=CL'",
+"out": "{\"alerts\":[],\"count\":0}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' 'localhost:8080/alerts?limit=-1'",
+"out": "{\"error\":\"invalid limit\"}\n400\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Replace",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X PUT localhost:8080/alerts/1 -d '{\"id\":99,\"symbol\":\"mes\",\"direction\":\"below\",\"price\":4450}'",
+"out": "{\"id\":1,\"symbol\":\"MES\",\"direction\":\"below\",\"price\":4450}\n200\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X PUT localhost:8080/alerts/1 -d '{\"symbol\":\"MES\"}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"direction\":\"must be above or below\",\"price\":\"must be positive\"}}\n422\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X PUT localhost:8080/alerts/9 -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":1}'",
+"out": "{\"error\":\"alert not found\"}\n404\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Partial update",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600,\"note\":\"ATH\"}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -X PATCH localhost:8080/alerts/1 -d '{\"price\":4625.5}'",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4625.5,\"note\":\"ATH\"}\n"
+},
+{
+"cmd": "curl -s -X PATCH localhost:8080/alerts/1 -d '{\"note\":\"\"}'",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4625.5}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X PATCH localhost:8080/alerts/1 -d '{\"price\":0}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"price\":\"must be positive\"}}\n422\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X PATCH localhost:8080/alerts/1 -d '{\"symbol\":\"NQ\"}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"symbol\":\"cannot be changed\"}}\n422\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Delete",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}' > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -o /dev/null -w '%{http_code}\\n' -X DELETE localhost:8080/alerts/1",
+"out": "204\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X DELETE localhost:8080/alerts/1",
+"out": "{\"error\":\"alert not found\"}\n404\n"
+},
+{
+"cmd": "curl -s localhost:8080/alerts",
+"out": "{\"alerts\":[],\"count\":0}\n"
+}
+]
+},
+{
+"n": 9,
+"title": "No duplicates",
+"adv": false,
+"files": [
+"alerts/handlers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./alerts",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}'",
+"out": "{\"id\":1,\"symbol\":\"ES\",\"direction\":\"above\",\"price\":4600}\n201\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/alerts -d '{\"symbol\":\"es\",\"direction\":\"Above\",\"price\":4600}'",
+"out": "{\"error\":\"alert already exists\",\"id\":1}\n409\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-testing-http",
+"title": "Go - Testing HTTP handlers",
+"dir": "http_testing",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Record a response",
+"adv": false,
+"files": [
+"api/health_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat api/api.go",
+"out": "package api\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"log\"\n\t\"net/http\"\n\t\"strings\"\n)\n\ntype Contract struct {\n\tSymbol     string  `json:\"symbol\"`\n\tPointValue float64 `json:\"point_value\"`\n}\n\nvar contracts = map[string]Contract{\"ES\": {\"ES\", 50}, \"MES\": {\"MES\", 5}, \"NQ\": {\"NQ\", 20}}\n\nfunc writeJSON(w http.ResponseWriter, status int, v any) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(status)\n\tjson.NewEncoder(w).Encode(v)\n}\n\n// Health answers \"ok\".\nfunc Health(w http.ResponseWriter, r *http.Request) {\n\tfmt.Fprintln(w, \"ok\")\n}\n\n// GetContract answers the contract of the {symbol} path value.\nfunc GetContract(w http.ResponseWriter, r *http.Request) {\n\tsym := strings.ToUpper(r.PathValue(\"symbol\"))\n\tc, ok := contracts[sym]\n\tif !ok {\n\t\twriteJSON(w, http.StatusNotFound, map[string]string{\"error\": \"unknown symbol\"})\n\t\treturn\n\t}\n\twriteJSON(w, http.StatusOK, c)\n}\n\ntype SizeRequest struct {\n\tBalance    float64 `json:\"balance\"`\n\tRiskPct    float64 `json:\"risk_pct\"`\n\tEntry      float64 `json:\"entry\"`\n\tStop       float64 `json:\"stop\"`\n\tPointValue float64 `json:\"point_value\"`\n}\n\n// Size answers how many contracts fit in the risk budget.\nfunc Size(w http.ResponseWriter, r *http.Request) {\n\tvar req SizeRequest\n\tif err := json.NewDecoder(r.Body).Decode(&req); err != nil {\n\t\twriteJSON(w, http.StatusBadRequest, map[string]string{\"error\": \"invalid JSON\"})\n\t\treturn\n\t}\n\td := req.Entry - req.Stop\n\tif d < 0 {\n\t\td = -d\n\t}\n\tif req.Balance <= 0 || req.RiskPct <= 0 || d == 0 || req.PointValue <= 0 {\n\t\twriteJSON(w, http.StatusUnprocessableEntity, map[string]string{\"error\": \"invalid request\"})\n\t\treturn\n\t}\n\tn := int(req.Balance * req.RiskPct / 100 / (d * req.PointValue))\n\twriteJSON(w, http.StatusOK, map[string]int{\"contracts\": n})\n}\n\n// Routes returns the mux of the API.\nfunc Routes() *http.ServeMux {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /health\", Health)\n\tmux.HandleFunc(\"GET /contracts/{symbol}\", GetContract)\n\tmux.HandleFunc(\"POST /size\", Size)\n\treturn mux\n}\n\ntype statusRecorder struct {\n\thttp.ResponseWriter\n\tstatus int\n}\n\nfunc (s *statusRecorder) WriteHeader(code int) {\n\ts.status = code\n\ts.ResponseWriter.WriteHeader(code)\n}\n\n// Logging logs \"<method> <path> <status>\" to logger after each request.\nfunc Logging(logger *log.Logger, next http.Handler) http.Handler {\n\treturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\trec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}\n\t\tnext.ServeHTTP(rec, r)\n\t\tlogger.Printf(\"%s %s %d\", r.Method, r.URL.Path, rec.status)\n\t})\n}\n"
+},
+{
+"cmd": "go test -v -run TestHealth ./api",
+"out": "=== RUN   TestHealth\n--- PASS: TestHealth (0.00s)\nPASS\nok  \thttp_testing/api\t0.003s\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Through the mux",
+"adv": false,
+"files": [
+"api/contract_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v -run TestGetContract ./api",
+"out": "=== RUN   TestGetContract\n=== RUN   TestGetContract/es\n=== RUN   TestGetContract/lower_case\n=== RUN   TestGetContract/unknown\n=== RUN   TestGetContract/wrong_method\n--- PASS: TestGetContract (0.00s)\n    --- PASS: TestGetContract/es (0.00s)\n    --- PASS: TestGetContract/lower_case (0.00s)\n    --- PASS: TestGetContract/unknown (0.00s)\n    --- PASS: TestGetContract/wrong_method (0.00s)\nPASS\nok  \thttp_testing/api\t0.003s\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Bodies and statuses",
+"adv": false,
+"files": [
+"api/size_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v -run TestSize ./api",
+"out": "=== RUN   TestSize\n=== RUN   TestSize/one_ES\n=== RUN   TestSize/ten_MES_short\n=== RUN   TestSize/broken_json\n=== RUN   TestSize/same_prices\n--- PASS: TestSize (0.00s)\n    --- PASS: TestSize/one_ES (0.00s)\n    --- PASS: TestSize/ten_MES_short (0.00s)\n    --- PASS: TestSize/broken_json (0.00s)\n    --- PASS: TestSize/same_prices (0.00s)\nPASS\nok  \thttp_testing/api\t0.004s\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Test a middleware",
+"adv": false,
+"files": [
+"api/logging_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v -run TestLogging ./api",
+"out": "=== RUN   TestLogging\n--- PASS: TestLogging (0.00s)\nPASS\nok  \thttp_testing/api\t0.004s\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Test a client with a fake server",
+"adv": false,
+"files": [
+"client/client.go",
+"client/client_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./client",
+"out": "=== RUN   TestPointValue\n--- PASS: TestPointValue (0.00s)\nPASS\nok  \thttp_testing/client\t0.005s\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Full coverage of the API",
+"adv": true,
+"files": [
+"api/health_test.go",
+"api/contract_test.go",
+"api/size_test.go",
+"api/logging_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -cover ./api",
+"out": "ok  \thttp_testing/api\t0.004s\tcoverage: 100.0% of statements\n"
+},
+{
+"cmd": "go vet ./...",
+"out": ""
+}
+]
+}
+]
+},
+{
+"slug": "project-2-trade-journal-api",
+"title": "Project 2 - Trade journal API",
+"dir": "trade_journal",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Skeleton and health",
+"adv": false,
+"files": [
+"cmd/journal/main.go",
+"internal/api/api.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal 2>/dev/null",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/health",
+"out": "{\"status\":\"ok\"}\n"
+},
+{
+"cmd": "go list ./...",
+"out": "trade_journal/cmd/journal\ntrade_journal/internal/api\ntrade_journal/internal/journal\ntrade_journal/internal/store\n"
+}
+]
+},
+{
+"n": 1,
+"title": "The trade",
+"adv": false,
+"files": [
+"internal/journal/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat internal/journal/trade_test.go",
+"out": "package journal\n\nimport (\n\t\"reflect\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc at(s string) time.Time {\n\tt, _ := time.Parse(time.RFC3339, s)\n\treturn t\n}\n\nfunc TestValidate(t *testing.T) {\n\tgood := Trade{Symbol: \" es \", Side: \"LONG\", Entry: 4500, Exit: 4510, Qty: 1,\n\t\tOpenedAt: at(\"2026-11-30T14:30:00Z\"), ClosedAt: at(\"2026-11-30T14:45:00Z\")}\n\tgood.Normalize()\n\tif good.Symbol != \"ES\" || good.Side != \"long\" {\n\t\tt.Fatalf(\"Normalize gave %q %q\", good.Symbol, good.Side)\n\t}\n\tif errs := good.Validate(); len(errs) != 0 {\n\t\tt.Errorf(\"valid trade: %v\", errs)\n\t}\n\tbad := Trade{Symbol: \"BTC\", Side: \"buy\", Qty: 0, Fees: -1,\n\t\tOpenedAt: at(\"2026-11-30T14:30:00Z\"), ClosedAt: at(\"2026-11-30T14:30:00Z\")}\n\twant := map[string]string{\"symbol\": \"unknown symbol\", \"side\": \"must be long or short\", \"entry\": \"must be positive\",\n\t\t\"exit\": \"must be positive\", \"qty\": \"must be positive\", \"fees\": \"cannot be negative\", \"closed_at\": \"must be after opened_at\"}\n\tif got := bad.Validate(); !reflect.DeepEqual(got, want) {\n\t\tt.Errorf(\"Validate() = %v\\nwant %v\", got, want)\n\t}\n\tif got := (Trade{Symbol: \"ES\", Side: \"long\", Entry: 1, Exit: 1, Qty: 1}).Validate(); got[\"opened_at\"] != \"required\" {\n\t\tt.Errorf(\"missing opened_at: %v\", got)\n\t}\n}\n\nfunc TestPnL(t *testing.T) {\n\ttests := []struct {\n\t\tname string\n\t\tt    Trade\n\t\twant float64\n\t}{\n\t\t{\"es long\", Trade{Symbol: \"ES\", Side: \"long\", Entry: 4500, Exit: 4510.25, Qty: 2, Fees: 4.5}, 1020.5},\n\t\t{\"nq short\", Trade{Symbol: \"NQ\", Side: \"short\", Entry: 18000, Exit: 18025, Qty: 1, Fees: 2.25}, -502.25},\n\t\t{\"unknown\", Trade{Symbol: \"XX\", Side: \"long\", Entry: 1, Exit: 2, Qty: 1}, 0},\n\t}\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\tif got := tt.t.PnL(); got != tt.want {\n\t\t\t\tt.Errorf(\"PnL() = %v, want %v\", got, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}\n"
+},
+{
+"cmd": "go test -v -run 'TestValidate|TestPnL' ./internal/journal",
+"out": "=== RUN   TestValidate\n--- PASS: TestValidate (0.00s)\n=== RUN   TestPnL\n=== RUN   TestPnL/es_long\n=== RUN   TestPnL/nq_short\n=== RUN   TestPnL/unknown\n--- PASS: TestPnL (0.00s)\n    --- PASS: TestPnL/es_long (0.00s)\n    --- PASS: TestPnL/nq_short (0.00s)\n    --- PASS: TestPnL/unknown (0.00s)\nPASS\nok  \ttrade_journal/internal/journal\t0.002s\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Statistics",
+"adv": false,
+"files": [
+"internal/journal/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat internal/journal/stats_test.go",
+"out": "package journal\n\nimport \"testing\"\n\nfunc seed() []Trade {\n\treturn []Trade{\n\t\t{ID: 3, Symbol: \"MES\", Side: \"short\", Entry: 4520, Exit: 4505.5, Qty: 10, Fees: 6.2, ClosedAt: at(\"2026-12-01T14:50:00Z\")},\n\t\t{ID: 1, Symbol: \"ES\", Side: \"long\", Entry: 4500, Exit: 4510.25, Qty: 2, Fees: 4.5, ClosedAt: at(\"2026-11-30T14:52:00Z\")},\n\t\t{ID: 4, Symbol: \"CL\", Side: \"long\", Entry: 78.5, Exit: 78.1, Qty: 1, Fees: 2.5, ClosedAt: at(\"2026-12-01T16:30:00Z\")},\n\t\t{ID: 2, Symbol: \"NQ\", Side: \"short\", Entry: 18000, Exit: 18025, Qty: 1, Fees: 2.25, ClosedAt: at(\"2026-11-30T15:40:00Z\")},\n\t}\n}\n\nfunc TestCompute(t *testing.T) {\n\tts := seed()\n\ts := Compute(ts)\n\tif ts[0].ID != 3 {\n\t\tt.Fatal(\"Compute must not reorder its input\")\n\t}\n\tchecks := []struct {\n\t\tname      string\n\t\tgot, want float64\n\t}{\n\t\t{\"count\", float64(s.Count), 4}, {\"wins\", float64(s.Wins), 2}, {\"losses\", float64(s.Losses), 2},\n\t\t{\"win_rate\", s.WinRate, 50}, {\"net\", s.Net, 834.55}, {\"gross_profit\", s.GrossProfit, 1739.3},\n\t\t{\"gross_loss\", s.GrossLoss, -904.75}, {\"profit_factor\", s.ProfitFactor, 1.92},\n\t\t{\"avg_win\", s.AvgWin, 869.65}, {\"avg_loss\", s.AvgLoss, -452.38}, {\"largest_win\", s.LargestWin, 1020.5},\n\t\t{\"largest_loss\", s.LargestLoss, -502.25}, {\"max_drawdown\", s.MaxDrawdown, 502.25},\n\t\t{\"by_symbol CL\", s.BySymbol[\"CL\"].Net, -402.5},\n\t}\n\tfor _, c := range checks {\n\t\tt.Run(c.name, func(t *testing.T) {\n\t\t\tif c.got != c.want {\n\t\t\t\tt.Errorf(\"got %v, want %v\", c.got, c.want)\n\t\t\t}\n\t\t})\n\t}\n\tif empty := Compute(nil); empty.BySymbol == nil || empty.Count != 0 {\n\t\tt.Errorf(\"Compute(nil) = %+v\", empty)\n\t}\n}\n"
+},
+{
+"cmd": "go test -v -run TestCompute ./internal/journal",
+"out": "=== RUN   TestCompute\n=== RUN   TestCompute/count\n=== RUN   TestCompute/wins\n=== RUN   TestCompute/losses\n=== RUN   TestCompute/win_rate\n=== RUN   TestCompute/net\n=== RUN   TestCompute/gross_profit\n=== RUN   TestCompute/gross_loss\n=== RUN   TestCompute/profit_factor\n=== RUN   TestCompute/avg_win\n=== RUN   TestCompute/avg_loss\n=== RUN   TestCompute/largest_win\n=== RUN   TestCompute/largest_loss\n=== RUN   TestCompute/max_drawdown\n=== RUN   TestCompute/by_symbol_CL\n--- PASS: TestCompute (0.00s)\n    --- PASS: TestCompute/count (0.00s)\n    --- PASS: TestCompute/wins (0.00s)\n    --- PASS: TestCompute/losses (0.00s)\n    --- PASS: TestCompute/win_rate (0.00s)\n    --- PASS: TestCompute/net (0.00s)\n    --- PASS: TestCompute/gross_profit (0.00s)\n    --- PASS: TestCompute/gross_loss (0.00s)\n    --- PASS: TestCompute/profit_factor (0.00s)\n    --- PASS: TestCompute/avg_win (0.00s)\n    --- PASS: TestCompute/avg_loss (0.00s)\n    --- PASS: TestCompute/largest_win (0.00s)\n    --- PASS: TestCompute/largest_loss (0.00s)\n    --- PASS: TestCompute/max_drawdown (0.00s)\n    --- PASS: TestCompute/by_symbol_CL (0.00s)\nPASS\nok  \ttrade_journal/internal/journal\t0.002s\n"
+}
+]
+},
+{
+"n": 3,
+"title": "The memory store",
+"adv": false,
+"files": [
+"internal/store/memory.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat internal/store/memory_test.go",
+"out": "package store\n\nimport (\n\t\"errors\"\n\t\"sync\"\n\t\"testing\"\n\t\"time\"\n\n\t\"trade_journal/internal/journal\"\n)\n\nfunc TestMemory(t *testing.T) {\n\tm := NewMemory()\n\tbase := time.Date(2026, 11, 30, 14, 0, 0, 0, time.UTC)\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 50; i++ {\n\t\twg.Add(1)\n\t\tgo func(i int) {\n\t\t\tdefer wg.Done()\n\t\t\tm.Add(journal.Trade{Symbol: \"ES\", ClosedAt: base.Add(time.Duration(50-i) * time.Minute)})\n\t\t}(i)\n\t}\n\twg.Wait()\n\tlist := m.List()\n\tif len(list) != 50 {\n\t\tt.Fatalf(\"len(List()) = %d, want 50\", len(list))\n\t}\n\tfor i := 1; i < len(list); i++ {\n\t\tif list[i].ClosedAt.Before(list[i-1].ClosedAt) {\n\t\t\tt.Fatal(\"List() is not sorted by ClosedAt\")\n\t\t}\n\t}\n\tif _, err := m.Get(51); !errors.Is(err, journal.ErrNotFound) {\n\t\tt.Errorf(\"Get(51) error = %v\", err)\n\t}\n\tif err := m.Delete(1); err != nil {\n\t\tt.Errorf(\"Delete(1) = %v\", err)\n\t}\n\tif err := m.Update(journal.Trade{ID: 1}); !errors.Is(err, journal.ErrNotFound) {\n\t\tt.Errorf(\"Update(deleted) = %v\", err)\n\t}\n}\n"
+},
+{
+"cmd": "go test -race -v ./internal/store",
+"out": "=== RUN   TestMemory\n--- PASS: TestMemory (0.00s)\nPASS\nok  \ttrade_journal/internal/store\t1.013s\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Record and read",
+"adv": false,
+"files": [
+"internal/api/api.go",
+"internal/api/trades.go",
+"cmd/journal/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal 2>/dev/null",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "cat tests/seed.sh",
+"out": "#!/bin/bash\n# Posts 4 trades to the journal running on localhost:8080\nURL=${URL:-localhost:8080}\npost() { curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST \"$URL/trades\" -d \"$1\"; }\npost '{\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510.25,\"qty\":2,\"fees\":4.5,\"opened_at\":\"2026-11-30T14:31:00Z\",\"closed_at\":\"2026-11-30T14:52:00Z\",\"notes\":\"opening drive\"}'\npost '{\"symbol\":\"NQ\",\"side\":\"short\",\"entry\":18000,\"exit\":18025,\"qty\":1,\"fees\":2.25,\"opened_at\":\"2026-11-30T15:10:00Z\",\"closed_at\":\"2026-11-30T15:40:00Z\"}'\npost '{\"symbol\":\"mes\",\"side\":\"SHORT\",\"entry\":4520,\"exit\":4505.5,\"qty\":10,\"fees\":6.2,\"opened_at\":\"2026-12-01T14:35:00Z\",\"closed_at\":\"2026-12-01T14:50:00Z\"}'\npost '{\"symbol\":\"CL\",\"side\":\"long\",\"entry\":78.5,\"exit\":78.1,\"qty\":1,\"fees\":2.5,\"opened_at\":\"2026-12-01T16:00:00Z\",\"closed_at\":\"2026-12-01T16:30:00Z\"}'\n"
+},
+{
+"cmd": "./tests/seed.sh",
+"out": "201\n201\n201\n201\n"
+},
+{
+"cmd": "curl -s localhost:8080/trades/2",
+"out": "{\"id\":2,\"symbol\":\"NQ\",\"side\":\"short\",\"entry\":18000,\"exit\":18025,\"qty\":1,\"fees\":2.25,\"opened_at\":\"2026-11-30T15:10:00Z\",\"closed_at\":\"2026-11-30T15:40:00Z\",\"pnl\":-502.25}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/trades/9",
+"out": "{\"error\":\"trade not found\"}\n404\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X POST localhost:8080/trades -d '{\"symbol\":\"BTC\",\"side\":\"buy\",\"entry\":1,\"exit\":2,\"qty\":0,\"fees\":-1,\"opened_at\":\"2026-11-30T10:00:00Z\",\"closed_at\":\"2026-11-30T09:00:00Z\"}'",
+"out": "{\"error\":\"validation failed\",\"fields\":{\"closed_at\":\"must be after opened_at\",\"fees\":\"cannot be negative\",\"qty\":\"must be positive\",\"side\":\"must be long or short\",\"symbol\":\"unknown symbol\"}}\n422\n"
+}
+]
+},
+{
+"n": 5,
+"title": "List and filter",
+"adv": false,
+"files": [
+"internal/api/trades.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal 2>/dev/null",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "./tests/seed.sh > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s 'localhost:8080/trades?symbol=es'",
+"out": "{\"count\":1,\"trades\":[{\"id\":1,\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510.25,\"qty\":2,\"fees\":4.5,\"opened_at\":\"2026-11-30T14:31:00Z\",\"closed_at\":\"2026-11-30T14:52:00Z\",\"notes\":\"opening drive\",\"pnl\":1020.5}]}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/trades?from=2026-12-01' | grep -o '\"count\":[0-9]*'",
+"out": "\"count\":2\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/trades?to=2026-11-30' | grep -o '\"id\":[0-9]*'",
+"out": "\"id\":1\n\"id\":2\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' 'localhost:8080/trades?from=yesterday'",
+"out": "{\"error\":\"invalid from\"}\n400\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Correct and delete",
+"adv": false,
+"files": [
+"internal/api/trades.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal 2>/dev/null",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "./tests/seed.sh > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -X PUT localhost:8080/trades/4 -d '{\"symbol\":\"CL\",\"side\":\"long\",\"entry\":78.5,\"exit\":78.9,\"qty\":1,\"fees\":2.5,\"opened_at\":\"2026-12-01T16:00:00Z\",\"closed_at\":\"2026-12-01T16:30:00Z\"}'",
+"out": "{\"id\":4,\"symbol\":\"CL\",\"side\":\"long\",\"entry\":78.5,\"exit\":78.9,\"qty\":1,\"fees\":2.5,\"opened_at\":\"2026-12-01T16:00:00Z\",\"closed_at\":\"2026-12-01T16:30:00Z\",\"pnl\":397.5}\n"
+},
+{
+"cmd": "curl -s -o /dev/null -w '%{http_code}\\n' -X DELETE localhost:8080/trades/1",
+"out": "204\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' -X DELETE localhost:8080/trades/1",
+"out": "{\"error\":\"trade not found\"}\n404\n"
+},
+{
+"cmd": "curl -s localhost:8080/trades | grep -o '\"count\":[0-9]*'",
+"out": "\"count\":3\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Stats endpoint",
+"adv": false,
+"files": [
+"internal/api/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal 2>/dev/null",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "./tests/seed.sh > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s localhost:8080/stats",
+"out": "{\"count\":4,\"wins\":2,\"losses\":2,\"win_rate\":50,\"net\":834.55,\"gross_profit\":1739.3,\"gross_loss\":-904.75,\"profit_factor\":1.92,\"avg_win\":869.65,\"avg_loss\":-452.38,\"largest_win\":1020.5,\"largest_loss\":-502.25,\"max_drawdown\":502.25,\"by_symbol\":{\"CL\":{\"count\":1,\"net\":-402.5},\"ES\":{\"count\":1,\"net\":1020.5},\"MES\":{\"count\":1,\"net\":718.8},\"NQ\":{\"count\":1,\"net\":-502.25}}}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/stats?symbol=ES'",
+"out": "{\"count\":1,\"wins\":1,\"losses\":0,\"win_rate\":100,\"net\":1020.5,\"gross_profit\":1020.5,\"gross_loss\":0,\"profit_factor\":0,\"avg_win\":1020.5,\"avg_loss\":0,\"largest_win\":1020.5,\"largest_loss\":0,\"max_drawdown\":0,\"by_symbol\":{\"ES\":{\"count\":1,\"net\":1020.5}}}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/stats?from=2027-01-01'",
+"out": "{\"count\":0,\"wins\":0,\"losses\":0,\"win_rate\":0,\"net\":0,\"gross_profit\":0,\"gross_loss\":0,\"profit_factor\":0,\"avg_win\":0,\"avg_loss\":0,\"largest_win\":0,\"largest_loss\":0,\"max_drawdown\":0,\"by_symbol\":{}}\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Logging and flags",
+"adv": false,
+"files": [
+"internal/api/middleware.go",
+"cmd/journal/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/journal -addr :9090",
+"port": 9090,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:9090/health > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s localhost:9090/trades/1 > /dev/null",
+"out": ""
+},
+{
+"cmd": "curl -s -X PATCH localhost:9090/trades/1 > /dev/null",
+"out": ""
+}
+]
+},
+{
+"n": 9,
+"title": "Test the API",
+"adv": false,
+"files": [
+"internal/api/api_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -race ./...",
+"out": "?   \ttrade_journal/cmd/journal\t[no test files]\nok  \ttrade_journal/internal/api\t1.014s\nok  \ttrade_journal/internal/journal\t1.011s\nok  \ttrade_journal/internal/store\t1.010s\n"
+},
+{
+"cmd": "go test -cover ./internal/...",
+"out": "ok  \ttrade_journal/internal/api\t0.008s\tcoverage: 100.0% of statements\nok  \ttrade_journal/internal/journal\t0.004s\tcoverage: 97.4% of statements\nok  \ttrade_journal/internal/store\t0.003s\tcoverage: 87.5% of statements\n"
+}
+]
+},
+{
+"n": 10,
+"title": "Seed file",
+"adv": true,
+"files": [
+"cmd/journal/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/bad.json",
+"out": "[\n  {\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510,\"qty\":1,\"fees\":0,\"opened_at\":\"2026-11-30T14:31:00Z\",\"closed_at\":\"2026-11-30T14:52:00Z\"},\n  {\"symbol\":\"ES\",\"side\":\"long\",\"entry\":4500,\"exit\":4510,\"qty\":0,\"fees\":-2,\"opened_at\":\"2026-11-30T14:31:00Z\",\"closed_at\":\"2026-11-30T14:52:00Z\"}\n]\n"
+},
+{
+"bg": true,
+"cmd": "go run ./cmd/journal -seed tests/seed.json",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/stats | grep -o '\"net\":[-0-9.]*' | head -n 1",
+"out": "\"net\":834.55\n"
+},
+{
+"cmd": "go run ./cmd/journal -addr :9091 -seed tests/bad.json",
+"out": "seed: trade 1: fees: cannot be negative\nexit status 1\n"
+}
+]
+},
+{
+"n": 11,
+"title": "README and rebuild",
+"adv": true,
+"files": [
+"README.md"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "head -n 3 README.md",
+"out": "# trade_journal\n\nA REST API, in Go, that records closed futures trades and computes trading statistics.\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-interfaces",
+"title": "Go - Interfaces",
+"dir": "interfaces",
+"generated": [
+"report.txt"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Fee models",
+"adv": false,
+"files": [
+"0-fees/fees.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-fees/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tmodels := []FeeModel{\n\t\tPerContract{Rate: 0.62},\n\t\tFlat{Amount: 5},\n\t\tTiered{Rate: 0.62, Discount: 20, Above: 10},\n\t}\n\tfor _, m := range models {\n\t\tfmt.Printf(\"%-40T 1: %6.2f  10: %6.2f  50: %6.2f\\n\", m, roundTrip(m, 1), roundTrip(m, 10), roundTrip(m, 50))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./0-fees",
+"out": "main.PerContract                         1:   1.24  10:  12.40  50:  62.00\nmain.Flat                                1:  10.00  10:  10.00  50:  10.00\nmain.Tiered                              1:   1.24  10:  12.40  50:  49.60\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Cheapest broker",
+"adv": false,
+"files": [
+"1-cheapest/fees.go",
+"1-cheapest/cheapest.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-cheapest/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tbrokers := map[string]FeeModel{\n\t\t\"tradovate\": PerContract{Rate: 0.62},\n\t\t\"flatfee\":   Flat{Amount: 5},\n\t\t\"volume\":    Tiered{Rate: 0.62, Discount: 20, Above: 10},\n\t}\n\tfor _, q := range []int{1, 5, 20, 100} {\n\t\tname, cost := cheapest(brokers, q)\n\t\tfmt.Printf(\"%3d contracts: %s ($%.2f)\\n\", q, name, cost)\n\t}\n\tfmt.Println(cheapest(nil, 5))\n}\n"
+},
+{
+"cmd": "go run ./1-cheapest",
+"out": "  1 contracts: tradovate ($1.24)\n  5 contracts: tradovate ($6.20)\n 20 contracts: flatfee ($10.00)\n100 contracts: flatfee ($10.00)\n 0\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Write anywhere",
+"adv": false,
+"files": [
+"2-writer/report.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-writer/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\tpnls := map[string]float64{\"NQ\": -502.25, \"ES\": 1020.5, \"CL\": -402.5}\n\tif err := writeReport(os.Stdout, pnls); err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t}\n\tvar b strings.Builder\n\twriteReport(&b, pnls)\n\tfmt.Println(\"builder has\", len(b.String()), \"bytes\")\n\tf, err := os.Create(\"report.txt\")\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tdefer f.Close()\n\twriteReport(f, map[string]float64{\"MES\": 718.8})\n}\n"
+},
+{
+"cmd": "go run ./2-writer",
+"out": "CL: -402.50\nES: +1020.50\nNQ: -502.25\nbuilder has 37 bytes\n"
+},
+{
+"cmd": "cat report.txt",
+"out": "MES: +718.80\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Read anything",
+"adv": false,
+"files": [
+"3-reader/sum.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-reader/pnls.txt",
+"out": "1020.5\n-502.25\n\n718.8\n-402.5\n"
+},
+{
+"cmd": "cat 3-reader/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\ttotal, n, err := sumPnL(strings.NewReader(\"100\\n-25.5\\n\"))\n\tfmt.Println(total, n, err)\n\t_, _, err = sumPnL(strings.NewReader(\"100\\nabc\\n\"))\n\tfmt.Println(err)\n\tf, err := os.Open(\"3-reader/pnls.txt\")\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tdefer f.Close()\n\ttotal, n, err = sumPnL(f)\n\tfmt.Printf(\"%.2f %d %v\\n\", total, n, err)\n}\n"
+},
+{
+"cmd": "go run ./3-reader",
+"out": "74.5 2 <nil>\nline 2: invalid P/L \"abc\"\n834.55 4 <nil>\n"
+}
+]
+},
+{
+"n": 4,
+"title": "What is it?",
+"adv": false,
+"files": [
+"4-switch/describe.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-switch/main.go",
+"out": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"time\"\n)\n\ntype Contract struct{ Symbol string }\n\nfunc (c Contract) String() string { return \"contract \" + c.Symbol }\n\nfunc main() {\n\tvalues := []any{nil, 3, 4500.256, \"ES\", errors.New(\"feed down\"), Contract{\"NQ\"}, time.Second, []int{1}}\n\tfor _, v := range values {\n\t\tfmt.Println(describe(v))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./4-switch",
+"out": "nothing\nint 3\nprice 4500.26\nsymbol ES\nerror: feed down\nstringer: contract NQ\nstringer: 1s\nunknown []int\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Program to an interface",
+"adv": false,
+"files": [
+"5-store/memory.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-store/service.go",
+"out": "package main\n\nimport \"fmt\"\n\ntype Trade struct {\n\tID     int\n\tSymbol string\n\tPnL    float64\n}\n\ntype TradeStore interface {\n\tAdd(t Trade) (Trade, error)\n\tList() ([]Trade, error)\n}\n\n// Service holds the business logic. It works with any TradeStore.\ntype Service struct {\n\tstore TradeStore\n}\n\nfunc NewService(s TradeStore) *Service { return &Service{store: s} }\n\nfunc (s *Service) Record(symbol string, pnl float64) (Trade, error) {\n\tt, err := s.store.Add(Trade{Symbol: symbol, PnL: pnl})\n\tif err != nil {\n\t\treturn Trade{}, fmt.Errorf(\"record %s: %w\", symbol, err)\n\t}\n\treturn t, nil\n}\n\nfunc (s *Service) Net() (float64, error) {\n\ttrades, err := s.store.List()\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\tnet := 0.0\n\tfor _, t := range trades {\n\t\tnet += t.PnL\n\t}\n\treturn net, nil\n}\n"
+},
+{
+"cmd": "cat 5-store/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tsvc := NewService(NewMemory())\n\tfor _, sym := range []string{\"ES\", \"NQ\"} {\n\t\tt, err := svc.Record(sym, 100)\n\t\tfmt.Printf(\"%+v %v\\n\", t, err)\n\t}\n\tfmt.Println(svc.Net())\n}\n"
+},
+{
+"cmd": "go run ./5-store",
+"out": "{ID:1 Symbol:ES PnL:100} <nil>\n{ID:2 Symbol:NQ PnL:100} <nil>\n200 <nil>\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Fake it in tests",
+"adv": false,
+"files": [
+"5-store/service_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -v ./5-store",
+"out": "=== RUN   TestRecordFails\n--- PASS: TestRecordFails (0.00s)\n=== RUN   TestNet\n--- PASS: TestNet (0.00s)\nPASS\nok  \tinterfaces/5-store\t0.002s\n"
+}
+]
+},
+{
+"n": 7,
+"title": "The nil interface trap",
+"adv": false,
+"files": [
+"7-nil/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./7-nil",
+"out": "2 -> ok\n0 -> invalid qty\n"
+}
+]
+},
+{
+"n": 8,
+"title": "sort.Interface",
+"adv": true,
+"files": [
+"8-sort/sort.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 8-sort/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n)\n\nfunc main() {\n\ttrades := []Trade{{\"NQ\", -502.25}, {\"ES\", 1020.5}, {\"MES\", 718.8}, {\"CL\", 718.8}, {\"GC\", 0}}\n\tsort.Sort(ByPnL(trades))\n\tfor _, t := range trades {\n\t\tfmt.Printf(\"%-4s %+9.2f\\n\", t.Symbol, t.PnL)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./8-sort",
+"out": "ES    +1020.50\nCL     +718.80\nMES    +718.80\nGC       +0.00\nNQ     -502.25\n"
+}
+]
+}
+]
+},
+{
+"slug": "sql-postgresql",
+"title": "SQL - PostgreSQL basics",
+"dir": "sql_postgres",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "The trades table",
+"adv": false,
+"files": [
+"0-create.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 1,
+"title": "Insert the seed",
+"adv": false,
+"files": [
+"1-insert.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 2,
+"title": "Select",
+"adv": false,
+"files": [
+"2-select.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 3,
+"title": "Contracts and a foreign key",
+"adv": false,
+"files": [
+"3-contracts.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 4,
+"title": "P/L with a join",
+"adv": false,
+"files": [
+"4-pnl.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 5,
+"title": "Group by symbol",
+"adv": false,
+"files": [
+"5-group.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 6,
+"title": "Update and delete",
+"adv": false,
+"files": [
+"6-update.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 7,
+"title": "The database says no",
+"adv": false,
+"files": [
+"7-bad.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 8,
+"title": "Index and plan",
+"adv": false,
+"files": [
+"8-index.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 9,
+"title": "All or nothing",
+"adv": false,
+"files": [
+"9-transaction.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 10,
+"title": "A P/L view",
+"adv": true,
+"files": [
+"10-view.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 11,
+"title": "Equity curve in SQL",
+"adv": true,
+"files": [
+"11-equity.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+}
+]
+},
+{
+"slug": "go-database-sql",
+"title": "Go - PostgreSQL with database/sql",
+"dir": "go_postgres",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Reset the database",
+"adv": false,
+"files": [
+"schema.sql"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 1,
+"title": "Connect",
+"adv": false,
+"files": [
+"1-connect/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 2,
+"title": "One trade",
+"adv": false,
+"files": [
+"2-one/db.go",
+"2-one/trade.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 3,
+"title": "Many trades",
+"adv": false,
+"files": [
+"3-list/trade.go",
+"3-list/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 4,
+"title": "Insert",
+"adv": false,
+"files": [
+"4-insert/trade.go",
+"4-insert/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 5,
+"title": "SQL injection, live",
+"adv": false,
+"files": [
+"5-injection/count.go",
+"5-injection/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 6,
+"title": "Update and delete",
+"adv": false,
+"files": [
+"6-write/trade.go",
+"6-write/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 7,
+"title": "Friendly constraint errors",
+"adv": false,
+"files": [
+"7-constraints/explain.go",
+"7-constraints/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 8,
+"title": "All or nothing from Go",
+"adv": false,
+"files": [
+"8-tx/trade.go",
+"8-tx/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 9,
+"title": "A Postgres store",
+"adv": false,
+"files": [
+"9-repo/store.go",
+"9-repo/postgres.go",
+"9-repo/store_test.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+},
+{
+"n": 10,
+"title": "A query with a deadline",
+"adv": true,
+"files": [
+"10-timeout/main.go"
+],
+"auto": false,
+"why": "needs PostgreSQL",
+"steps": []
+}
+]
+},
+{
+"slug": "docker-containers",
+"title": "Docker - Containers and Dockerfiles",
+"dir": "docker_basics",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Hello, container",
+"adv": false,
+"files": [],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 1,
+"title": "Postgres in a container",
+"adv": false,
+"files": [
+"1-pg.sh"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 2,
+"title": "Inside the container",
+"adv": false,
+"files": [],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 3,
+"title": "Data that survives",
+"adv": false,
+"files": [
+"3-pg-volume.sh"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 4,
+"title": "A first Dockerfile",
+"adv": false,
+"files": [
+"hello/go.mod",
+"hello/main.go",
+"hello/Dockerfile.single"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 5,
+"title": "Multi-stage",
+"adv": false,
+"files": [
+"hello/Dockerfile",
+"hello/.dockerignore"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 6,
+"title": "Configure with env",
+"adv": false,
+"files": [],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 7,
+"title": "Clean up",
+"adv": true,
+"files": [
+"7-clean.sh"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+}
+]
+},
+{
+"slug": "docker-compose",
+"title": "Docker - Compose and configuration",
+"dir": "compose",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "A database service",
+"adv": false,
+"files": [
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 1,
+"title": "Ready, not just started",
+"adv": false,
+"files": [
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 2,
+"title": "Schema on first start",
+"adv": false,
+"files": [
+"db/init.sql",
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 3,
+"title": "Add the API",
+"adv": false,
+"files": [
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 4,
+"title": "The API talks to the database",
+"adv": false,
+"files": [
+"hello/main.go",
+"hello/go.mod",
+"hello/go.sum",
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 5,
+"title": "Secrets in .env",
+"adv": false,
+"files": [
+".env.example",
+".gitignore",
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 6,
+"title": "Survive a crash",
+"adv": true,
+"files": [
+"hello/main.go",
+"compose.yaml"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+},
+{
+"n": 7,
+"title": "Tear down",
+"adv": true,
+"files": [
+"7-down.sh",
+"7-reset.sh"
+],
+"auto": false,
+"why": "needs Docker",
+"steps": []
+}
+]
+},
+{
+"slug": "project-3-journal-postgres-docker",
+"title": "Project 3 - Journal on PostgreSQL and Docker",
+"dir": "trade_journal",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "A Store interface",
+"adv": false,
+"files": [
+"internal/api/api.go",
+"internal/api/trades.go",
+"internal/api/stats.go",
+"internal/store/memory.go",
+"cmd/journal/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 1,
+"title": "Test the 500 path",
+"adv": false,
+"files": [
+"internal/api/api_test.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 2,
+"title": "The migration",
+"adv": false,
+"files": [
+"db/migrations/001_init.sql"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 3,
+"title": "The Postgres store",
+"adv": false,
+"files": [
+"internal/store/postgres.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 4,
+"title": "Integration test",
+"adv": false,
+"files": [
+"internal/store/postgres_test.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 5,
+"title": "Choose the store",
+"adv": false,
+"files": [
+"cmd/journal/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 6,
+"title": "Dockerfile",
+"adv": false,
+"files": [
+"Dockerfile",
+".dockerignore"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 7,
+"title": "Compose the stack",
+"adv": false,
+"files": [
+"compose.yaml",
+".env.example",
+".gitignore"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 8,
+"title": "Prove it persists",
+"adv": false,
+"files": [],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 9,
+"title": "Makefile",
+"adv": true,
+"files": [
+"Makefile"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 10,
+"title": "README and rebuild",
+"adv": true,
+"files": [
+"README.md"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+}
+]
+},
+{
+"slug": "go-goroutines",
+"title": "Go - Goroutines, WaitGroup and Mutex",
+"dir": "goroutines",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Sequential vs concurrent",
+"adv": false,
+"files": [
+"0-seq/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-seq",
+"out": "ES 4512.25 | NQ 18031.5 | CL 78.42 | GC 2016.3 | \nsequential: 400ms\nES 4512.25 | NQ 18031.5 | CL 78.42 | GC 2016.3 | \nconcurrent: 100ms\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Find the race",
+"adv": false,
+"files": [
+"1-fixed/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run -race ./1-race 2>&1 | grep -m 1 'DATA RACE'",
+"out": "WARNING: DATA RACE\n"
+},
+{
+"cmd": "go run -race ./1-fixed",
+"out": "trades: 1000\n"
+}
+]
+},
+{
+"n": 2,
+"title": "A safe position book",
+"adv": false,
+"files": [
+"2-book/book.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-book/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tb := NewBook()\n\tvar wg sync.WaitGroup\n\tfor g := 0; g < 40; g++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 100; i++ {\n\t\t\t\tb.Fill(\"ES\", 1)\n\t\t\t\tb.Fill(\"NQ\", -1)\n\t\t\t\tif g%2 == 0 {\n\t\t\t\t\tb.Fill(\"CL\", 2)\n\t\t\t\t}\n\t\t\t\t_ = b.Position(\"ES\")\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tsnap := b.Snapshot()\n\tfmt.Println(snap)\n\tsnap[\"ES\"] = 0\n\tfmt.Println(\"book still has ES\", b.Position(\"ES\"))\n}\n"
+},
+{
+"cmd": "go run -race ./2-book",
+"out": "map[CL:4000 ES:4000 NQ:-4000]\nbook still has ES 4000\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Atomic counters",
+"adv": false,
+"files": [
+"3-atomic/stats.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 3-atomic/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar s Stats\n\tvar wg sync.WaitGroup\n\tfor g := 0; g < 100; g++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 100; i++ {\n\t\t\t\ts.Record(int64(i%5 + 1))\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(\"trades:\", s.Trades.Load(), \"volume:\", s.Volume.Load())\n}\n"
+},
+{
+"cmd": "go run -race ./3-atomic",
+"out": "trades: 10000 volume: 30000\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Load once",
+"adv": false,
+"files": [
+"4-once/specs.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-once/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tresults := make([]float64, 50)\n\tsymbols := []string{\"ES\", \"NQ\", \"CL\"}\n\tfor i := range results {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tresults[i] = PointValue(symbols[i%3])\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(results[:6])\n}\n"
+},
+{
+"cmd": "go run -race ./4-once",
+"out": "loading contract specs\n[50 20 1000 50 20 1000]\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Collect the errors",
+"adv": false,
+"files": [
+"5-errors/fetchall.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-errors/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tstart := time.Now()\n\tprices, err := fetchAll([]string{\"ES\", \"BTC\", \"CL\", \"XRP\", \"NQ\"})\n\tfmt.Println(prices)\n\tfmt.Println(err)\n\tfmt.Println(\"took\", time.Since(start).Round(50*time.Millisecond))\n\tprices, err = fetchAll([]string{\"NQ\", \"ES\"})\n\tfmt.Println(prices, err)\n}\n"
+},
+{
+"cmd": "go run -race ./5-errors",
+"out": "[4512.25 0 78.42 0 18031.5]\nfetch BTC: unknown symbol\nfetch XRP: unknown symbol\ntook 50ms\n[18031.5 4512.25] <nil>\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Parallel sum",
+"adv": true,
+"files": [
+"6-sum/sum.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-sum/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\txs := make([]float64, 1_000_000)\n\tfor i := range xs {\n\t\txs[i] = float64(i%100) + 0.5\n\t}\n\tfor _, p := range []int{1, 4, 7, 0, 5_000_000} {\n\t\tfmt.Printf(\"parts=%d sum=%.1f\\n\", p, parallelSum(xs, p))\n\t}\n\tfmt.Println(parallelSum(nil, 3))\n}\n"
+},
+{
+"cmd": "go run -race ./6-sum",
+"out": "parts=1 sum=50000000.0\nparts=4 sum=50000000.0\nparts=7 sum=50000000.0\nparts=0 sum=50000000.0\nparts=5000000 sum=50000000.0\n0\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-channels-select",
+"title": "Go - Channels and select",
+"dir": "channels",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Pass the price",
+"adv": false,
+"files": [
+"0-unbuffered/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./0-unbuffered",
+"out": "received 4500.25\nreceived 4501\nreceived 4499.75\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Close and range",
+"adv": false,
+"files": [
+"1-range/ticks.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-range/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tsum := 0\n\tfor t := range ticks(5) {\n\t\tfmt.Print(t, \" \")\n\t\tsum += t\n\t}\n\tfmt.Println(\"| sum:\", sum)\n\tn := 0\n\tfor range ticks(0) {\n\t\tn++\n\t}\n\tfmt.Println(\"empty feed:\", n)\n}\n"
+},
+{
+"cmd": "go run ./1-range",
+"out": "1 2 3 4 5 | sum: 15\nempty feed: 0\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Buffered",
+"adv": false,
+"files": [
+"2-buffered/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./2-buffered",
+"out": "sent 4500 len=1 cap=3\nsent 4501 len=2 cap=3\nsent 4502 len=3 cap=3\ngot 4500\ngot 4501\ngot 4502\nlen 0\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Deadlock",
+"adv": false,
+"files": [
+"3-deadlock/main.go"
+],
+"auto": false,
+"why": "the example runs a prepared program",
+"steps": []
+},
+{
+"n": 4,
+"title": "A pipeline",
+"adv": false,
+"files": [
+"4-pipeline/pipeline.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-pipeline/main.go",
+"out": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor line := range format(above(generate(4498, 4501.5, 4499.75, 4503.25, 4500, 4510), 4500)) {\n\t\tfmt.Println(line)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./4-pipeline",
+"out": "ES @ 4501.50\nES @ 4503.25\nES @ 4510.00\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Worker pool",
+"adv": false,
+"files": [
+"5-pool/pool.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-pool/risk.go",
+"out": "package main\n\nimport \"time\"\n\ntype Job struct {\n\tID      int\n\tSymbol  string\n\tPoints  float64\n\tPerUnit float64\n}\n\ntype Result struct {\n\tID   int\n\tRisk float64\n}\n\nfunc riskOf(j Job) Result {\n\ttime.Sleep(50 * time.Millisecond)\n\treturn Result{ID: j.ID, Risk: j.Points * j.PerUnit}\n}\n"
+},
+{
+"cmd": "cat 5-pool/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tvar jobs []Job\n\tfor i := 1; i <= 12; i++ {\n\t\tjobs = append(jobs, Job{ID: i, Symbol: \"ES\", Points: float64(i), PerUnit: 50})\n\t}\n\tstart := time.Now()\n\tresults := runPool(jobs, 4)\n\tfmt.Println(\"took\", time.Since(start).Round(50*time.Millisecond))\n\tfor _, r := range results[:3] {\n\t\tfmt.Printf(\"job %d risk %.0f\\n\", r.ID, r.Risk)\n\t}\n\tfmt.Println(len(results), \"results, last id\", results[len(results)-1].ID)\n}\n"
+},
+{
+"cmd": "go run -race ./5-pool",
+"out": "took 150ms\njob 1 risk 50\njob 2 risk 100\njob 3 risk 150\n12 results, last id 12\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Fan-in",
+"adv": false,
+"files": [
+"6-merge/merge.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 6-merge/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc feed(name string, n int) <-chan string {\n\tout := make(chan string)\n\tgo func() {\n\t\tdefer close(out)\n\t\tfor i := 0; i < n; i++ {\n\t\t\tout <- fmt.Sprintf(\"%s:%d\", name, i)\n\t\t}\n\t}()\n\treturn out\n}\n\nfunc main() {\n\tcounts := map[string]int{}\n\tfor msg := range merge(feed(\"ES\", 5), feed(\"NQ\", 3), feed(\"CL\", 7)) {\n\t\tname, _, _ := strings.Cut(msg, \":\")\n\t\tcounts[name]++\n\t}\n\tfmt.Println(counts)\n}\n"
+},
+{
+"cmd": "go run -race ./6-merge",
+"out": "map[CL:7 ES:5 NQ:3]\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Quote or timeout",
+"adv": false,
+"files": [
+"7-timeout/wait.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 7-timeout/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc slowFeed(delay time.Duration) <-chan float64 {\n\tch := make(chan float64, 1)\n\tgo func() {\n\t\ttime.Sleep(delay)\n\t\tch <- 4512.25\n\t}()\n\treturn ch\n}\n\nfunc main() {\n\tfmt.Println(waitQuote(slowFeed(50*time.Millisecond), 200*time.Millisecond))\n\tfmt.Println(waitQuote(slowFeed(500*time.Millisecond), 200*time.Millisecond))\n}\n"
+},
+{
+"cmd": "go run ./7-timeout",
+"out": "4512.25 <nil>\n0 no quote after 200ms\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Ticker",
+"adv": false,
+"files": [
+"8-ticker/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./8-ticker",
+"out": "tick 1\ntick 2\ntick 3\ntick 4\ntick 5\nstopped after 500ms\n"
+}
+]
+},
+{
+"n": 9,
+"title": "Stop everybody",
+"adv": false,
+"files": [
+"9-done/workers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 9-done/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sort\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tdone := make(chan struct{})\n\tstopped := make(chan int, 5)\n\tvar wg sync.WaitGroup\n\tstartWorkers(5, done, &wg, stopped)\n\ttime.Sleep(100 * time.Millisecond)\n\tclose(done)\n\twg.Wait()\n\tclose(stopped)\n\tvar ids []int\n\tfor id := range stopped {\n\t\tids = append(ids, id)\n\t}\n\tsort.Ints(ids)\n\tfmt.Println(\"stopped workers:\", ids)\n}\n"
+},
+{
+"cmd": "go run -race ./9-done",
+"out": "stopped workers: [1 2 3 4 5]\n"
+}
+]
+},
+{
+"n": 10,
+"title": "Semaphore",
+"adv": true,
+"files": [
+"10-semaphore/limit.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 10-semaphore/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\trunning, highest := 0, 0\n\tstart := time.Now()\n\tlimited(10, 3, func(i int) {\n\t\tmu.Lock()\n\t\trunning++\n\t\tif running > highest {\n\t\t\thighest = running\n\t\t}\n\t\tmu.Unlock()\n\t\ttime.Sleep(100 * time.Millisecond)\n\t\tmu.Lock()\n\t\trunning--\n\t\tmu.Unlock()\n\t})\n\tfmt.Println(\"highest at once:\", highest)\n\tfmt.Println(\"took\", time.Since(start).Round(100*time.Millisecond))\n}\n"
+},
+{
+"cmd": "go run -race ./10-semaphore",
+"out": "highest at once: 3\ntook 400ms\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-context",
+"title": "Go - Context, timeouts and graceful shutdown",
+"dir": "context_go",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "A slow quote",
+"adv": false,
+"files": [
+"0-timeout/quote.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 0-timeout/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithTimeout(context.Background(), time.Second)\n\tdefer cancel()\n\tfmt.Println(slowQuote(ctx, \"ES\"))\n\n\tctx2, cancel2 := context.WithTimeout(context.Background(), 100*time.Millisecond)\n\tdefer cancel2()\n\tstart := time.Now()\n\tq, err := slowQuote(ctx2, \"ES\")\n\tfmt.Println(q, err, errors.Is(err, context.DeadlineExceeded))\n\tfmt.Println(\"gave up after\", time.Since(start).Round(50*time.Millisecond))\n}\n"
+},
+{
+"cmd": "go run ./0-timeout",
+"out": "4512.25 <nil>\n0 context deadline exceeded true\ngave up after 100ms\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Cancel the workers",
+"adv": false,
+"files": [
+"1-cancel/workers.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-cancel/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tctx, cancel := context.WithCancel(context.Background())\n\tgo func() {\n\t\ttime.Sleep(100 * time.Millisecond)\n\t\tcancel()\n\t}()\n\tfmt.Println(\"stopped\", runWorkers(ctx, 4), \"workers:\", ctx.Err())\n\n\tctx2, cancel2 := context.WithTimeout(context.Background(), 50*time.Millisecond)\n\tdefer cancel2()\n\tfmt.Println(\"stopped\", runWorkers(ctx2, 3), \"workers:\", ctx2.Err())\n}\n"
+},
+{
+"cmd": "go run -race ./1-cancel",
+"out": "stopped 4 workers: context canceled\nstopped 3 workers: context deadline exceeded\n"
+}
+]
+},
+{
+"n": 2,
+"title": "The tree",
+"adv": false,
+"files": [
+"2-tree/README.md"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 2-tree/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n)\n\nfunc main() {\n\troot, cancelRoot := context.WithCancel(context.Background())\n\tchild, cancelChild := context.WithCancel(root)\n\tsibling, cancelSibling := context.WithCancel(root)\n\tdefer cancelSibling()\n\n\tcancelChild()\n\tfmt.Println(\"after cancelChild: root\", root.Err(), \"| child\", child.Err(), \"| sibling\", sibling.Err())\n\n\tcancelRoot()\n\tfmt.Println(\"after cancelRoot:  root\", root.Err(), \"| child\", child.Err(), \"| sibling\", sibling.Err())\n}\n"
+},
+{
+"cmd": "go run ./2-tree",
+"out": "after cancelChild: root <nil> | child context canceled | sibling <nil>\nafter cancelRoot:  root context canceled | child context canceled | sibling context canceled\n"
+}
+]
+},
+{
+"n": 3,
+"title": "A handler that gives up",
+"adv": false,
+"files": [
+"3-handler/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./3-handler",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s --max-time 0.5 localhost:8080/report; echo \"curl exit: $?\"",
+"out": "curl exit: 28\n"
+},
+{
+"cmd": "sleep 0.2",
+"out": ""
+}
+]
+},
+{
+"n": 4,
+"title": "Graceful shutdown",
+"adv": false,
+"files": [
+"4-shutdown/main.go"
+],
+"auto": false,
+"why": "the example runs a prepared program",
+"steps": []
+},
+{
+"n": 5,
+"title": "Retry with backoff",
+"adv": false,
+"files": [
+"5-retry/retry.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 5-retry/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tcalls := 0\n\terr := retry(context.Background(), 5, 50*time.Millisecond, func() error {\n\t\tcalls++\n\t\tif calls < 3 {\n\t\t\treturn errors.New(\"connection refused\")\n\t\t}\n\t\treturn nil\n\t})\n\tfmt.Println(\"result:\", err, \"after\", calls, \"calls\")\n\n\terr = retry(context.Background(), 3, 10*time.Millisecond, func() error { return errors.New(\"503\") })\n\tfmt.Println(\"result:\", err)\n\n\tctx, cancel := context.WithTimeout(context.Background(), 120*time.Millisecond)\n\tdefer cancel()\n\tstart := time.Now()\n\terr = retry(ctx, 10, 100*time.Millisecond, func() error { return errors.New(\"timeout\") })\n\tfmt.Println(\"result:\", err, \"after\", time.Since(start).Round(10*time.Millisecond))\n}\n"
+},
+{
+"cmd": "go run ./5-retry",
+"out": "attempt 1 failed: connection refused\nattempt 2 failed: connection refused\nresult: <nil> after 3 calls\nattempt 1 failed: 503\nattempt 2 failed: 503\nattempt 3 failed: 503\nresult: gave up after 3 attempts: 503\nattempt 1 failed: timeout\nattempt 2 failed: timeout\nresult: context deadline exceeded after 120ms\n"
+}
+]
+},
+{
+"n": 6,
+"title": "Request ids",
+"adv": true,
+"files": [
+"6-values/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./6-values",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "curl -s localhost:8080/whoami",
+"out": "you are req-1\n"
+},
+{
+"cmd": "curl -s localhost:8080/whoami",
+"out": "you are req-2\n"
+},
+{
+"cmd": "curl -s -o /dev/null -D - localhost:8080/whoami | grep -i x-request-id",
+"out": "X-Request-Id: req-3\n"
+}
+]
+}
+]
+},
+{
+"slug": "go-websockets",
+"title": "Go - WebSockets and live market data",
+"dir": "websockets",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Decode a trade",
+"adv": false,
+"files": [
+"0-decode/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat samples/trades.jsonl",
+"out": "{\"e\":\"trade\",\"E\":1764597060120,\"s\":\"BTCUSDT\",\"t\":5412881001,\"p\":\"96998.50\",\"q\":\"0.01200\",\"T\":1764597060119,\"m\":false,\"M\":true}\n{\"e\":\"trade\",\"E\":1764597060340,\"s\":\"BTCUSDT\",\"t\":5412881002,\"p\":\"97001.20\",\"q\":\"0.00350\",\"T\":1764597060339,\"m\":true,\"M\":true}\n{\"e\":\"trade\",\"E\":1764597061005,\"s\":\"BTCUSDT\",\"t\":5412881003,\"p\":\"97012.50\",\"q\":\"0.25000\",\"T\":1764597061004,\"m\":false,\"M\":true}\n{\"e\":\"trade\",\"E\":1764597061500,\"s\":\"BTCUSDT\",\"t\":5412881004,\"p\":\"96990.00\",\"q\":\"0.10000\",\"T\":1764597061499,\"m\":true,\"M\":true}\n"
+},
+{
+"cmd": "cat 0-decode/main.go",
+"out": "package main\n\nimport (\n\t\"bufio\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tf, err := os.Open(\"samples/trades.jsonl\")\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tdefer f.Close()\n\tsc := bufio.NewScanner(f)\n\tfor sc.Scan() {\n\t\tvar t Trade\n\t\tif err := json.Unmarshal(sc.Bytes(), &t); err != nil {\n\t\t\tfmt.Println(\"error:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%s %s %-4s %.5f @ %.2f\\n\", t.When().Format(\"15:04:05.000\"), t.Symbol, t.Side(), t.Qty, t.Price)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./0-decode",
+"out": "13:51:00.119 BTCUSDT buy  0.01200 @ 96998.50\n13:51:00.339 BTCUSDT sell 0.00350 @ 97001.20\n13:51:01.004 BTCUSDT buy  0.25000 @ 97012.50\n13:51:01.499 BTCUSDT sell 0.10000 @ 96990.00\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Combined streams",
+"adv": false,
+"files": [
+"1-combined/trade.go",
+"1-combined/combined.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 1-combined/main.go",
+"out": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tf, err := os.Open(\"samples/combined.jsonl\")\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tdefer f.Close()\n\tlast := map[string]float64{}\n\tsc := bufio.NewScanner(f)\n\tfor sc.Scan() {\n\t\tt, ok, err := decodeCombined(sc.Bytes())\n\t\tif err != nil || !ok {\n\t\t\tfmt.Println(\"skipped:\", err)\n\t\t\tcontinue\n\t\t}\n\t\tlast[t.Symbol] = t.Price\n\t}\n\t_, _, err = decodeCombined([]byte(`{\"stream\":`))\n\tfmt.Println(\"broken:\", err)\n\tfmt.Println(\"last BTCUSDT\", last[\"BTCUSDT\"], \"| last ETHUSDT\", last[\"ETHUSDT\"])\n}\n"
+},
+{
+"cmd": "go run ./1-combined",
+"out": "skipped: <nil>\nbroken: unexpected end of JSON input\nlast BTCUSDT 97012.5 | last ETHUSDT 3599.8\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Echo, locally",
+"adv": false,
+"files": [
+"2-echo/server/main.go",
+"2-echo/client/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 3,
+"title": "Live trades",
+"adv": false,
+"files": [
+"3-live/main.go",
+"3-live/trade.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 4,
+"title": "A replay feed",
+"adv": false,
+"files": [
+"4-replay/feed.go",
+"4-replay/trade.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat 4-replay/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc consume(ctx context.Context, f Feed) {\n\ttrades, err := f.Trades(ctx)\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tn, volume := 0, 0.0\n\tfor t := range trades {\n\t\tn++\n\t\tvolume += t.Qty\n\t}\n\tfmt.Printf(\"%d trades, volume %.5f, ctx: %v\\n\", n, volume, ctx.Err())\n}\n\nfunc main() {\n\tconsume(context.Background(), Replay{Path: \"samples/trades.jsonl\"})\n\n\tctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)\n\tdefer cancel()\n\tconsume(ctx, Replay{Path: \"samples/trades.jsonl\", Delay: 100 * time.Millisecond})\n\n\tconsume(context.Background(), Replay{Path: \"samples/missing.jsonl\"})\n}\n"
+},
+{
+"cmd": "go run -race ./4-replay",
+"out": "4 trades, volume 0.36550, ctx: <nil>\n2 trades, volume 0.01550, ctx: context deadline exceeded\nerror: open samples/missing.jsonl: no such file or directory\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Stream to a channel",
+"adv": false,
+"files": [
+"5-stream/binance.go",
+"5-stream/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 6,
+"title": "Never give up",
+"adv": true,
+"files": [
+"6-reconnect/binance.go",
+"6-reconnect/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+}
+]
+},
+{
+"slug": "project-4-price-alert-bot",
+"title": "Project 4 - Live price alert bot",
+"dir": "alert_bot",
+"generated": [
+"alertbot"
+],
+"tasks": [
+{
+"n": 0,
+"title": "Market types and replay",
+"adv": false,
+"files": [
+"internal/market/trade.go",
+"internal/market/replay.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "head -n 3 samples/day.jsonl",
+"out": "{\"e\":\"trade\",\"E\":1796308200008,\"s\":\"BTCUSDT\",\"t\":5412900001,\"p\":\"96980.00\",\"q\":\"0.00100\",\"T\":1796308200007,\"m\":false,\"M\":true}\n{\"e\":\"trade\",\"E\":1796308200254,\"s\":\"ETHUSDT\",\"t\":2210010001,\"p\":\"3600.50\",\"q\":\"0.0500\",\"T\":1796308200253,\"m\":true,\"M\":true}\n{\"e\":\"trade\",\"E\":1796308200508,\"s\":\"BTCUSDT\",\"t\":5412900002,\"p\":\"96985.50\",\"q\":\"0.00200\",\"T\":1796308200507,\"m\":true,\"M\":true}\n"
+},
+{
+"cmd": "cat tests/0/main.go",
+"out": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"alert_bot/internal/market\"\n)\n\nfunc main() {\n\tvar f market.Feed = market.Replay{Path: \"samples/day.jsonl\"}\n\ttrades, err := f.Trades(context.Background())\n\tif err != nil {\n\t\tfmt.Println(\"error:\", err)\n\t\treturn\n\t}\n\tcounts := map[string]int{}\n\tvar last market.Trade\n\tfor t := range trades {\n\t\tcounts[t.Symbol]++\n\t\tlast = t\n\t}\n\tfmt.Println(counts)\n\tfmt.Println(\"last:\", last.Symbol, last.Price, last.Side(), last.When().Format(\"2006-01-02 15:04:05.000\"))\n}\n"
+},
+{
+"cmd": "go run ./tests/0",
+"out": "map[BTCUSDT:16 ETHUSDT:15]\nlast: BTCUSDT 97080.75 buy 2026-12-03 14:30:07.507\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Rules",
+"adv": false,
+"files": [
+"internal/alert/rules.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat samples/rules.json",
+"out": "[\n  {\"symbol\": \"btcusdt\", \"direction\": \"above\", \"price\": 97000, \"note\": \"breakout\"},\n  {\"symbol\": \"BTCUSDT\", \"direction\": \"below\", \"price\": 96900, \"note\": \"stop zone\"},\n  {\"symbol\": \"ETHUSDT\", \"direction\": \"above\", \"price\": 3650},\n  {\"symbol\": \"ETHUSDT\", \"direction\": \"Below\", \"price\": 3590}\n]\n"
+},
+{
+"cmd": "cat tests/1/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"alert_bot/internal/alert\"\n)\n\nfunc main() {\n\trules, err := alert.LoadRules(\"samples/rules.json\")\n\tfor _, r := range rules {\n\t\tfmt.Printf(\"%+v\\n\", r)\n\t}\n\tfmt.Println(err)\n\t_, err = alert.LoadRules(\"samples/bad_rules.json\")\n\tfmt.Println(err)\n\t_, err = alert.LoadRules(\"samples/day.jsonl\")\n\tfmt.Println(err)\n}\n"
+},
+{
+"cmd": "go run ./tests/1",
+"out": "{ID:1 Symbol:BTCUSDT Direction:above Price:97000 Note:breakout}\n{ID:2 Symbol:BTCUSDT Direction:below Price:96900 Note:stop zone}\n{ID:3 Symbol:ETHUSDT Direction:above Price:3650 Note:}\n{ID:4 Symbol:ETHUSDT Direction:below Price:3590 Note:}\n<nil>\nrule 2: direction must be above or below, got \"sideways\"\nsamples/day.jsonl: invalid character '{' after top-level value\n"
+}
+]
+},
+{
+"n": 2,
+"title": "The engine",
+"adv": false,
+"files": [
+"internal/alert/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat internal/alert/engine_test.go",
+"out": "package alert\n\nimport (\n\t\"testing\"\n\n\t\"alert_bot/internal/market\"\n)\n\nfunc trades(sym string, prices ...float64) []market.Trade {\n\tvar out []market.Trade\n\tfor _, p := range prices {\n\t\tout = append(out, market.Trade{Symbol: sym, Price: p})\n\t}\n\treturn out\n}\n\nfunc TestProcess(t *testing.T) {\n\ttests := []struct {\n\t\tname   string\n\t\trule   Rule\n\t\tprices []float64\n\t\tfireAt int // index of the trade that fires, -1 for never\n\t}{\n\t\t{\"crosses above\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"above\", Price: 100}, []float64{98, 99, 101, 102}, 2},\n\t\t{\"touches above\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"above\", Price: 100}, []float64{99, 100}, 1},\n\t\t{\"starts above\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"above\", Price: 100}, []float64{101, 102}, -1},\n\t\t{\"crosses below\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"below\", Price: 100}, []float64{102, 100.5, 99.9}, 2},\n\t\t{\"never\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"below\", Price: 100}, []float64{105, 101, 103}, -1},\n\t\t{\"fires once\", Rule{ID: 1, Symbol: \"BTC\", Direction: \"above\", Price: 100}, []float64{99, 101, 98, 102}, 1},\n\t\t{\"other symbol\", Rule{ID: 1, Symbol: \"ETH\", Direction: \"above\", Price: 100}, []float64{99, 101}, -1},\n\t}\n\tfor _, tt := range tests {\n\t\tt.Run(tt.name, func(t *testing.T) {\n\t\t\te := NewEngine([]Rule{tt.rule})\n\t\t\tgot := -1\n\t\t\tfor i, tr := range trades(\"BTC\", tt.prices...) {\n\t\t\t\tif f := e.Process(tr); len(f) > 0 {\n\t\t\t\t\tif got != -1 {\n\t\t\t\t\t\tt.Fatalf(\"fired twice (at %d and %d)\", got, i)\n\t\t\t\t\t}\n\t\t\t\t\tgot = i\n\t\t\t\t}\n\t\t\t}\n\t\t\tif got != tt.fireAt {\n\t\t\t\tt.Errorf(\"fired at %d, want %d\", got, tt.fireAt)\n\t\t\t}\n\t\t\tif wantPending := tt.fireAt == -1; (len(e.Pending()) == 1) != wantPending {\n\t\t\t\tt.Errorf(\"Pending() = %v\", e.Pending())\n\t\t\t}\n\t\t})\n\t}\n}\n"
+},
+{
+"cmd": "go test -v -run TestProcess ./internal/alert",
+"out": "=== RUN   TestProcess\n=== RUN   TestProcess/crosses_above\n=== RUN   TestProcess/touches_above\n=== RUN   TestProcess/starts_above\n=== RUN   TestProcess/crosses_below\n=== RUN   TestProcess/never\n=== RUN   TestProcess/fires_once\n=== RUN   TestProcess/other_symbol\n--- PASS: TestProcess (0.00s)\n    --- PASS: TestProcess/crosses_above (0.00s)\n    --- PASS: TestProcess/touches_above (0.00s)\n    --- PASS: TestProcess/starts_above (0.00s)\n    --- PASS: TestProcess/crosses_below (0.00s)\n    --- PASS: TestProcess/never (0.00s)\n    --- PASS: TestProcess/fires_once (0.00s)\n    --- PASS: TestProcess/other_symbol (0.00s)\nPASS\nok  \talert_bot/internal/alert\t0.003s\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Wire it up",
+"adv": false,
+"files": [
+"cmd/alertbot/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go build -o alertbot ./cmd/alertbot",
+"out": ""
+},
+{
+"cmd": "./alertbot -rules samples/rules.json -replay samples/day.jsonl",
+"out": "loaded 4 rules for BTCUSDT, ETHUSDT\nALERT #1 BTCUSDT above 97000.00 hit at 97001.20 (14:30:01.507) - breakout\nALERT #4 ETHUSDT below 3590.00 hit at 3589.90 (14:30:02.253)\nALERT #2 BTCUSDT below 96900.00 hit at 96899.50 (14:30:04.507) - stop zone\nreplay finished: 31 trades, 3 alerts fired, 1 pending\n  pending #3 ETHUSDT above 3650.00\n"
+},
+{
+"cmd": "cat samples/bad_rules.json",
+"out": "[\n  {\"symbol\": \"BTCUSDT\", \"direction\": \"above\", \"price\": 97000},\n  {\"symbol\": \"ETHUSDT\", \"direction\": \"sideways\", \"price\": 3650}\n]\n"
+},
+{
+"cmd": "./alertbot -rules samples/bad_rules.json -replay samples/day.jsonl",
+"out": "error: rule 2: direction must be above or below, got \"sideways\"\n"
+},
+{
+"cmd": "./alertbot -replay samples/day.jsonl 2>&1 | head -n 1",
+"out": "error: -rules is required\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Speed and Ctrl+C",
+"adv": false,
+"files": [
+"cmd/alertbot/main.go"
+],
+"auto": false,
+"why": "the example runs a prepared program",
+"steps": []
+},
+{
+"n": 5,
+"title": "Go live",
+"adv": false,
+"files": [
+"internal/market/binance.go",
+"cmd/alertbot/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 6,
+"title": "Webhooks",
+"adv": false,
+"files": [
+"internal/notify/webhook.go",
+"cmd/alertbot/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./tools/receiver",
+"port": 9000,
+"wait": 2
+},
+{
+"cmd": "go build -o alertbot ./cmd/alertbot",
+"out": ""
+},
+{
+"cmd": "./alertbot -rules samples/rules.json -replay samples/day.jsonl -webhook http://localhost:9000/alerts > /dev/null",
+"out": ""
+},
+{
+"cmd": "./alertbot -rules samples/rules.json -replay samples/day.jsonl -webhook http://localhost:9999/alerts 2>&1 | grep -c webhook:",
+"out": "3\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Race-free and tested",
+"adv": false,
+"files": [
+"internal/alert/rules_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -race ./...",
+"out": "?   \talert_bot/cmd/alertbot\t[no test files]\nok  \talert_bot/internal/alert\t1.013s\n?   \talert_bot/internal/market\t[no test files]\n?   \talert_bot/internal/notify\t[no test files]\n?   \talert_bot/tests/0\t[no test files]\n?   \talert_bot/tests/1\t[no test files]\n?   \talert_bot/tools/receiver\t[no test files]\n"
+},
+{
+"cmd": "go vet ./...",
+"out": ""
+}
+]
+},
+{
+"n": 8,
+"title": "One hour live",
+"adv": true,
+"files": [
+"run.log"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 9,
+"title": "README and rebuild",
+"adv": true,
+"files": [
+"README.md"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+}
+]
+},
+{
+"slug": "trading-prop-rules",
+"title": "Trading - P/L, equity and prop firm rules in Go",
+"dir": "prop_rules",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Cents",
+"adv": false,
+"files": [
+"prop/money.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/0/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tfmt.Println(0.1+0.2, prop.FromDollars(0.1)+prop.FromDollars(0.2))\n\tfor _, d := range []float64{1234.5, -12, 0.05, 50000, 1234567.891, -0.004} {\n\t\tfmt.Printf(\"%v -> %d -> %s\\n\", d, int64(prop.FromDollars(d)), prop.FromDollars(d))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/0",
+"out": "0.3 $0.30\n1234.5 -> 123450 -> $1,234.50\n-12 -> -1200 -> -$12.00\n0.05 -> 5 -> $0.05\n50000 -> 5000000 -> $50,000.00\n1.234567891e+06 -> 123456789 -> $1,234,567.89\n-0.004 -> 0 -> $0.00\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Contracts and open P/L",
+"adv": false,
+"files": [
+"prop/position.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/1/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tes := prop.Position{Contract: prop.Contracts[\"ES\"], Side: \"long\", Qty: 2, Entry: 4500}\n\tmes := prop.Position{Contract: prop.Contracts[\"MES\"], Side: \"short\", Qty: 10, Entry: 4520}\n\tfor _, px := range []float64{4500, 4498.75, 4510.25} {\n\t\tfmt.Printf(\"ES  long  x2  @ 4500.00 | %.2f | %+4d ticks | %s\\n\", px, es.Ticks(px), es.OpenPnL(px))\n\t}\n\tfor _, px := range []float64{4505.5, 4521} {\n\t\tfmt.Printf(\"MES short x10 @ 4520.00 | %.2f | %+4d ticks | %s\\n\", px, mes.Ticks(px), mes.OpenPnL(px))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/1",
+"out": "ES  long  x2  @ 4500.00 | 4500.00 |   +0 ticks | $0.00\nES  long  x2  @ 4500.00 | 4498.75 |   -5 ticks | -$125.00\nES  long  x2  @ 4500.00 | 4510.25 |  +41 ticks | $1,025.00\nMES short x10 @ 4520.00 | 4505.50 |  +58 ticks | $725.00\nMES short x10 @ 4520.00 | 4521.00 |   -4 ticks | -$50.00\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Account and equity",
+"adv": false,
+"files": [
+"prop/account.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/2/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\ta := prop.Account{\n\t\tStartBalance: 5000000,\n\t\tBalance:      5020000,\n\t\tDayStart:     5000000,\n\t\tPositions: []prop.Position{\n\t\t\t{Contract: prop.Contracts[\"ES\"], Side: \"long\", Qty: 1, Entry: 4500},\n\t\t\t{Contract: prop.Contracts[\"NQ\"], Side: \"short\", Qty: 2, Entry: 18000},\n\t\t},\n\t}\n\tfor _, prices := range []map[string]float64{\n\t\t{\"ES\": 4500, \"NQ\": 18000},\n\t\t{\"ES\": 4490, \"NQ\": 18010},\n\t\t{\"ES\": 4512.5},\n\t} {\n\t\tfmt.Printf(\"%v | open %s | equity %s | day %s\\n\", prices, a.OpenPnL(prices), a.Equity(prices), a.DailyPnL(prices))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/2",
+"out": "map[ES:4500 NQ:18000] | open $0.00 | equity $50,200.00 | day $200.00\nmap[ES:4490 NQ:18010] | open -$900.00 | equity $49,300.00 | day -$700.00\nmap[ES:4512.5] | open $625.00 | equity $50,825.00 | day $825.00\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Daily loss limit",
+"adv": false,
+"files": [
+"prop/rules.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/3/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tlimit := prop.FromDollars(1000)\n\tfor _, d := range []float64{-250, -999.99, -1000, -1450} {\n\t\tfmt.Printf(\"day %s -> breached %t\\n\", prop.FromDollars(d), prop.DailyLossBreached(prop.FromDollars(d), limit))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/3",
+"out": "day -$250.00 -> breached false\nday -$999.99 -> breached false\nday -$1,000.00 -> breached true\nday -$1,450.00 -> breached true\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Max loss thresholds",
+"adv": false,
+"files": [
+"prop/rules.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/4/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tstart, maxLoss := prop.FromDollars(50000), prop.FromDollars(2000)\n\tfmt.Println(\"static threshold:\", prop.StaticThreshold(start, maxLoss))\n\n\t// equity on each tick of 2 trading days, then the closing balance of each day\n\tdays := [][]float64{{50000, 50600, 51300, 50900, 50600}, {50600, 49900, 49250, 49700}}\n\n\tintraPeak, eodPeak := start, start\n\tfor d, ticks := range days {\n\t\tfor _, e := range ticks {\n\t\t\teq := prop.FromDollars(e)\n\t\t\tif eq > intraPeak {\n\t\t\t\tintraPeak = eq\n\t\t\t}\n\t\t\tth := prop.TrailingThreshold(start, intraPeak, maxLoss)\n\t\t\tif prop.MaxLossBreached(eq, th) {\n\t\t\t\tfmt.Printf(\"day %d: intraday trailing breached at equity %s (threshold %s)\\n\", d+1, eq, th)\n\t\t\t}\n\t\t}\n\t\tcloseBal := prop.FromDollars(ticks[len(ticks)-1])\n\t\tth := prop.TrailingThreshold(start, eodPeak, maxLoss)\n\t\tfmt.Printf(\"day %d close %s | EOD threshold %s | breached %t\\n\", d+1, closeBal, th, prop.MaxLossBreached(closeBal, th))\n\t\tif closeBal > eodPeak {\n\t\t\teodPeak = closeBal\n\t\t}\n\t}\n\tfmt.Println(\"lock:\", prop.TrailingThreshold(start, prop.FromDollars(53500), maxLoss))\n}\n"
+},
+{
+"cmd": "go run ./tests/4",
+"out": "static threshold: $48,000.00\nday 1 close $50,600.00 | EOD threshold $48,000.00 | breached false\nday 2: intraday trailing breached at equity $49,250.00 (threshold $49,300.00)\nday 2 close $49,700.00 | EOD threshold $48,600.00 | breached false\nlock: $50,000.00\n"
+}
+]
+},
+{
+"n": 5,
+"title": "Passing the evaluation",
+"adv": false,
+"files": [
+"prop/rules.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/5/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tbase := prop.PassCheck{Start: prop.FromDollars(50000), Target: prop.FromDollars(3000), MinDays: 5, ConsistencyPct: 40}\n\tcases := []struct {\n\t\tname    string\n\t\tbalance float64\n\t\tdays    int\n\t\tbest    float64\n\t}{\n\t\t{\"week 1\", 51200, 3, 700},\n\t\t{\"one big day\", 53100, 5, 2100},\n\t\t{\"steady\", 53250, 6, 1100},\n\t}\n\tfor _, c := range cases {\n\t\tpc := base\n\t\tpc.Balance, pc.TradingDays, pc.BestDay = prop.FromDollars(c.balance), c.days, prop.FromDollars(c.best)\n\t\tm := pc.Missing()\n\t\tif len(m) == 0 {\n\t\t\tfmt.Printf(\"%-12s PASSED\\n\", c.name)\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Printf(\"%-12s missing: %q\\n\", c.name, m)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/5",
+"out": "week 1       missing: [\"profit target ($1,800.00)\" \"trading days (3/5)\" \"consistency (best day 58% > 40%)\"]\none big day  missing: [\"consistency (best day 67% > 40%)\"]\nsteady       PASSED\n"
+}
+]
+},
+{
+"n": 6,
+"title": "The trading day",
+"adv": false,
+"files": [
+"prop/day.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/6/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"prop_rules/prop\"\n)\n\nfunc main() {\n\tfor _, s := range []string{\n\t\t\"2026-12-01T14:30:00Z\",\n\t\t\"2026-12-01T22:59:59Z\",\n\t\t\"2026-12-01T23:00:00Z\",\n\t\t\"2026-12-04T23:30:00Z\",\n\t\t\"2026-07-01T22:15:00Z\",\n\t} {\n\t\tt, _ := time.Parse(time.RFC3339, s)\n\t\tchi, _ := time.LoadLocation(\"America/Chicago\")\n\t\tfmt.Printf(\"%s UTC = %s Chicago -> trading day %s\\n\", t.Format(\"Mon 15:04\"), t.In(chi).Format(\"Mon 15:04 MST\"), prop.TradingDay(t))\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/6",
+"out": "Tue 14:30 UTC = Tue 08:30 CST Chicago -> trading day 2026-12-01\nTue 22:59 UTC = Tue 16:59 CST Chicago -> trading day 2026-12-01\nTue 23:00 UTC = Tue 17:00 CST Chicago -> trading day 2026-12-02\nFri 23:30 UTC = Fri 17:30 CST Chicago -> trading day 2026-12-05\nWed 22:15 UTC = Wed 17:15 CDT Chicago -> trading day 2026-07-02\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Test the rules",
+"adv": false,
+"files": [
+"prop/prop_test.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -cover ./prop",
+"out": "ok  \tprop_rules/prop\t0.003s\tcoverage: 100.0% of statements\n"
+},
+{
+"cmd": "go vet ./...",
+"out": ""
+}
+]
+}
+]
+},
+{
+"slug": "project-5-prop-risk-engine",
+"title": "Project 5 - Prop challenge risk engine",
+"dir": "risk_engine",
+"generated": [],
+"tasks": [
+{
+"n": 0,
+"title": "Layout and scenarios",
+"adv": false,
+"files": [
+"internal/prop/money.go",
+"internal/scenario/scenario.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "head -n 5 samples/scenario.jsonl",
+"out": "{\"type\":\"account\",\"time\":\"2026-12-01T14:00:00Z\",\"account\":\"A1\",\"plan\":\"static\"}\n{\"type\":\"account\",\"time\":\"2026-12-01T14:00:00Z\",\"account\":\"A2\",\"plan\":\"eod\"}\n{\"type\":\"account\",\"time\":\"2026-12-01T14:00:00Z\",\"account\":\"A3\",\"plan\":\"intraday\"}\n{\"type\":\"tick\",\"time\":\"2026-12-01T14:30:00Z\",\"symbol\":\"ES\",\"price\":4500}\n{\"type\":\"fill\",\"time\":\"2026-12-01T14:31:00Z\",\"account\":\"A1\",\"symbol\":\"ES\",\"side\":\"buy\",\"qty\":2,\"price\":4500}\n"
+},
+{
+"cmd": "cat tests/0/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n\n\t\"risk_engine/internal/scenario\"\n)\n\nfunc main() {\n\tf, _ := os.Open(\"samples/scenario.jsonl\")\n\tdefer f.Close()\n\tmsgs, err := scenario.ReadAll(f)\n\tcounts := map[string]int{}\n\tfor _, m := range msgs {\n\t\tcounts[m.Type]++\n\t}\n\tfmt.Println(len(msgs), counts, err)\n\tfmt.Printf(\"%+v\\n\", msgs[4])\n\tfor _, bad := range []string{`{\"type\":\"tick\",\"time\":\"2026-12-01T14:30:00Z\",\"symbol\":\"ES\"}`, `{\"type\":\"order\",\"time\":\"2026-12-01T14:30:00Z\"}`, `{\"type\":\"close_day\"}`} {\n\t\t_, err := scenario.Parse([]byte(bad))\n\t\tfmt.Println(err)\n\t}\n\t_, err = scenario.ReadAll(strings.NewReader(\"\\n{\\\"type\\\":\\\"close_day\\\",\\\"time\\\":\\\"2026-12-01T22:00:00Z\\\"}\\n{oops\\n\"))\n\tfmt.Println(err)\n}\n"
+},
+{
+"cmd": "go run ./tests/0",
+"out": "38 map[account:3 close_day:3 fill:12 tick:20] <nil>\n{Type:fill Time:2026-12-01 14:31:00 +0000 UTC Account:A1 Plan: Symbol:ES Side:buy Qty:2 Price:4500}\ntick needs symbol and a positive price\nunknown type \"order\"\nmissing time\nline 3: invalid character 'o' looking for beginning of object key string\n"
+}
+]
+},
+{
+"n": 1,
+"title": "Plans and accounts",
+"adv": false,
+"files": [
+"internal/engine/plan.go",
+"internal/engine/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/1/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"risk_engine/internal/engine\"\n\t\"risk_engine/internal/scenario\"\n)\n\nfunc main() {\n\te := engine.New()\n\tt := time.Date(2026, 12, 1, 14, 0, 0, 0, time.UTC)\n\tfor _, m := range []scenario.Message{\n\t\t{Type: \"account\", Time: t, Account: \"A1\", Plan: \"static\"},\n\t\t{Type: \"account\", Time: t, Account: \"A2\", Plan: \"eod\"},\n\t\t{Type: \"account\", Time: t, Account: \"A1\", Plan: \"intraday\"},\n\t\t{Type: \"account\", Time: t, Account: \"A9\", Plan: \"gold\"},\n\t} {\n\t\tfor _, ev := range e.Apply(m) {\n\t\t\tfmt.Println(ev.Seq, ev.Kind, \"|\", ev)\n\t\t}\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/1",
+"out": "1 open | 12-01 14:00:00 A1  opened static plan: start $50,000.00, max loss $2,000.00 static, daily limit $1,000.00, target $3,000.00\n2 open | 12-01 14:00:00 A2  opened eod plan: start $50,000.00, max loss $2,000.00 eod, daily limit $1,000.00, target $3,000.00\n3 rejected | 12-01 14:00:00 A1  rejected: cannot open account with plan \"intraday\"\n4 rejected | 12-01 14:00:00 A9  rejected: cannot open account with plan \"gold\"\n"
+}
+]
+},
+{
+"n": 2,
+"title": "Fills",
+"adv": false,
+"files": [
+"internal/engine/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/2/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"risk_engine/internal/engine\"\n\t\"risk_engine/internal/scenario\"\n)\n\nfunc main() {\n\te := engine.New()\n\tstart := time.Date(2026, 12, 1, 14, 0, 0, 0, time.UTC)\n\tt := start\n\tfill := func(acc, side string, qty int, sym string, px float64) scenario.Message {\n\t\tt = t.Add(time.Minute)\n\t\treturn scenario.Message{Type: \"fill\", Time: t, Account: acc, Symbol: sym, Side: side, Qty: qty, Price: px}\n\t}\n\tmsgs := []scenario.Message{\n\t\t{Type: \"account\", Time: start, Account: \"A1\", Plan: \"static\"},\n\t\tfill(\"A1\", \"buy\", 2, \"ES\", 4500),\n\t\tfill(\"A1\", \"buy\", 2, \"ES\", 4502),\n\t\tfill(\"A1\", \"sell\", 3, \"ES\", 4505),\n\t\tfill(\"A1\", \"sell\", 3, \"ES\", 4506),\n\t\tfill(\"A1\", \"buy\", 2, \"ES\", 4501),\n\t\tfill(\"A1\", \"sell\", 6, \"ES\", 4501),\n\t\tfill(\"A1\", \"buy\", 1, \"BTC\", 97000),\n\t\tfill(\"ZZ\", \"buy\", 1, \"ES\", 4500),\n\t}\n\tfor _, m := range msgs {\n\t\tfor _, ev := range e.Apply(m) {\n\t\t\tfmt.Println(ev)\n\t\t}\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/2",
+"out": "12-01 14:00:00 A1  opened static plan: start $50,000.00, max loss $2,000.00 static, daily limit $1,000.00, target $3,000.00\n12-01 14:01:00 A1  fill buy 2 ES @ 4500.00 -> long 2\n12-01 14:02:00 A1  fill buy 2 ES @ 4502.00 -> long 4\n12-01 14:03:00 A1  fill sell 3 ES @ 4505.00 -> long 1, realised $600.00, balance $50,600.00\n12-01 14:04:00 A1  fill sell 3 ES @ 4506.00 -> short 2, realised $250.00, balance $50,850.00\n12-01 14:05:00 A1  fill buy 2 ES @ 4501.00 -> flat, realised $500.00, balance $51,350.00\n12-01 14:06:00 A1  rejected: max contracts 5 (would hold 6)\n12-01 14:07:00 A1  rejected: unknown symbol BTC\n12-01 14:08:00 ZZ  rejected: unknown account\n"
+}
+]
+},
+{
+"n": 3,
+"title": "Ticks and breaches",
+"adv": false,
+"files": [
+"internal/engine/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/3/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"risk_engine/internal/engine\"\n\t\"risk_engine/internal/scenario\"\n)\n\nfunc main() {\n\te := engine.New()\n\tstart := time.Date(2026, 12, 1, 14, 0, 0, 0, time.UTC)\n\tt := start\n\tnext := func(m scenario.Message) scenario.Message {\n\t\tt = t.Add(time.Minute)\n\t\tm.Time = t\n\t\treturn m\n\t}\n\tmsgs := []scenario.Message{\n\t\t{Type: \"account\", Time: start, Account: \"S\", Plan: \"static\"},\n\t\t{Type: \"account\", Time: start, Account: \"I\", Plan: \"intraday\"},\n\t\tnext(scenario.Message{Type: \"fill\", Account: \"S\", Symbol: \"NQ\", Side: \"sell\", Qty: 5, Price: 18000}),\n\t\tnext(scenario.Message{Type: \"fill\", Account: \"I\", Symbol: \"MES\", Side: \"buy\", Qty: 5, Price: 4500}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"MES\", Price: 4560}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"NQ\", Price: 18009.75}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"NQ\", Price: 18010}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"MES\", Price: 4540}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"MES\", Price: 4500}),\n\t\tnext(scenario.Message{Type: \"tick\", Symbol: \"MES\", Price: 4480}),\n\t}\n\tfor _, m := range msgs {\n\t\tfor _, ev := range e.Apply(m) {\n\t\t\tfmt.Println(ev)\n\t\t}\n\t}\n\tfor _, a := range e.Snapshot() {\n\t\tfmt.Printf(\"%+v\\n\", a)\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/3",
+"out": "12-01 14:00:00 S   opened static plan: start $50,000.00, max loss $2,000.00 static, daily limit $1,000.00, target $3,000.00\n12-01 14:00:00 I   opened intraday plan: start $50,000.00, max loss $2,000.00 intraday, daily limit $1,000.00, target $3,000.00\n12-01 14:01:00 S   fill sell 5 NQ @ 18000.00 -> short 5\n12-01 14:02:00 I   fill buy 5 MES @ 4500.00 -> long 5\n12-01 14:05:00 S   BREACH daily loss limit: day P/L -$1,000.00 -> flattened, balance $49,000.00\n12-01 14:08:00 I   BREACH max loss: equity $49,500.00 <= threshold $49,500.00 -> flattened, balance $49,500.00\n{ID:S Plan:static Status:failed Reason:daily loss limit Balance:$49,000.00 Equity:$49,000.00 Threshold:$48,000.00 Days:0}\n{ID:I Plan:intraday Status:failed Reason:max loss Balance:$49,500.00 Equity:$49,500.00 Threshold:$49,500.00 Days:0}\n"
+}
+]
+},
+{
+"n": 4,
+"title": "Closing the day",
+"adv": false,
+"files": [
+"internal/engine/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "cat tests/4/main.go",
+"out": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"risk_engine/internal/engine\"\n\t\"risk_engine/internal/scenario\"\n)\n\nfunc main() {\n\te := engine.New()\n\tday := func(d, h, m int) time.Time { return time.Date(2026, 12, d, h, m, 0, 0, time.UTC) }\n\tmsgs := []scenario.Message{\n\t\t{Type: \"account\", Time: day(1, 14, 0), Account: \"E\", Plan: \"eod\"},\n\t\t{Type: \"fill\", Time: day(1, 15, 0), Account: \"E\", Symbol: \"ES\", Side: \"buy\", Qty: 2, Price: 4500},\n\t\t{Type: \"tick\", Time: day(1, 20, 0), Symbol: \"ES\", Price: 4518},\n\t\t{Type: \"close_day\", Time: day(1, 22, 0)},\n\t\t{Type: \"fill\", Time: day(2, 15, 0), Account: \"E\", Symbol: \"ES\", Side: \"sell\", Qty: 1, Price: 4518},\n\t\t{Type: \"fill\", Time: day(2, 15, 30), Account: \"E\", Symbol: \"ES\", Side: \"buy\", Qty: 1, Price: 4510},\n\t\t{Type: \"close_day\", Time: day(2, 22, 0)},\n\t\t{Type: \"fill\", Time: day(3, 15, 0), Account: \"E\", Symbol: \"ES\", Side: \"buy\", Qty: 1, Price: 4510},\n\t\t{Type: \"fill\", Time: day(3, 16, 0), Account: \"E\", Symbol: \"ES\", Side: \"sell\", Qty: 1, Price: 4532},\n\t\t{Type: \"close_day\", Time: day(3, 22, 0)},\n\t}\n\tfor _, m := range msgs {\n\t\tfor _, ev := range e.Apply(m) {\n\t\t\tfmt.Println(ev)\n\t\t}\n\t}\n}\n"
+},
+{
+"cmd": "go run ./tests/4",
+"out": "12-01 14:00:00 E   opened eod plan: start $50,000.00, max loss $2,000.00 eod, daily limit $1,000.00, target $3,000.00\n12-01 15:00:00 E   fill buy 2 ES @ 4500.00 -> long 2\n12-01 22:00:00 E   day 2026-12-01 closed: balance $51,800.00, day $1,800.00, days 1, threshold $49,800.00, missing: profit target ($1,200.00), trading days (1/2), consistency (best day 100% > 50%)\n12-02 15:00:00 E   fill sell 1 ES @ 4518.00 -> short 1\n12-02 15:30:00 E   fill buy 1 ES @ 4510.00 -> flat, realised $400.00, balance $52,200.00\n12-02 22:00:00 E   day 2026-12-02 closed: balance $52,200.00, day $400.00, days 2, threshold $50,000.00, missing: profit target ($800.00), consistency (best day 81% > 50%)\n12-03 15:00:00 E   fill buy 1 ES @ 4510.00 -> long 1\n12-03 16:00:00 E   fill sell 1 ES @ 4532.00 -> flat, realised $1,100.00, balance $53,300.00\n12-03 22:00:00 E   day 2026-12-03 closed: balance $53,300.00, day $1,100.00, days 3, threshold $50,000.00, missing: consistency (best day 54% > 50%)\n"
+}
+]
+},
+{
+"n": 5,
+"title": "The run command",
+"adv": false,
+"files": [
+"cmd/riskengine/main.go",
+"internal/engine/engine.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go run ./cmd/riskengine run -scenario samples/scenario.jsonl",
+"out": "12-01 14:00:00 A1  opened static plan: start $50,000.00, max loss $2,000.00 static, daily limit $1,000.00, target $3,000.00\n12-01 14:00:00 A2  opened eod plan: start $50,000.00, max loss $2,000.00 eod, daily limit $1,000.00, target $3,000.00\n12-01 14:00:00 A3  opened intraday plan: start $50,000.00, max loss $2,000.00 intraday, daily limit $1,000.00, target $3,000.00\n12-01 14:31:00 A1  fill buy 2 ES @ 4500.00 -> long 2\n12-01 14:35:00 A2  fill buy 3 ES @ 4501.00 -> long 3\n12-01 14:40:00 A3  fill buy 4 ES @ 4502.00 -> long 4\n12-01 14:48:00 A2  fill sell 3 ES @ 4508.00 -> flat, realised $1,050.00, balance $51,050.00\n12-01 14:51:00 A1  fill sell 2 ES @ 4510.00 -> flat, realised $1,000.00, balance $51,000.00\n12-01 15:35:00 A3  BREACH max loss: equity $49,900.00 <= threshold $50,000.00 -> flattened, balance $49,900.00\n12-01 22:00:00 A1  day 2026-12-01 closed: balance $51,000.00, day $1,000.00, days 1, threshold $48,000.00, missing: profit target ($2,000.00), trading days (1/2)\n12-01 22:00:00 A2  day 2026-12-01 closed: balance $51,050.00, day $1,050.00, days 1, threshold $49,050.00, missing: profit target ($1,950.00), trading days (1/2), consistency (best day 100% > 50%)\n12-02 14:31:00 A1  fill buy 2 ES @ 4505.00 -> long 2\n12-02 14:36:00 A2  fill buy 5 ES @ 4506.00 -> long 5\n12-02 15:03:00 A2  BREACH daily loss limit: day P/L -$1,000.00 -> flattened, balance $50,050.00\n12-02 15:46:00 A1  fill sell 2 ES @ 4520.00 -> flat, realised $1,500.00, balance $52,500.00\n12-02 22:00:00 A1  day 2026-12-02 closed: balance $52,500.00, day $1,500.00, days 2, threshold $48,000.00, missing: profit target ($500.00)\n12-03 14:31:00 A1  rejected: max contracts 5 (would hold 6)\n12-03 14:31:30 A1  fill buy 1 ES @ 4521.00 -> long 1\n12-03 14:32:00 A2  rejected: account is failed\n12-03 15:11:00 A1  fill sell 1 ES @ 4533.00 -> flat, realised $600.00, balance $53,100.00\n12-03 22:00:00 A1  day 2026-12-03 closed: balance $53,100.00, day $600.00, days 3, threshold $48,000.00\n12-03 22:00:00 A1  PASSED with $3,100.00 profit in 3 days\n\nACCOUNT  PLAN      STATUS  BALANCE      THRESHOLD    DAYS  REASON\nA1       static    passed  $53,100.00   $48,000.00   3     \nA2       eod       failed  $50,050.00   $49,050.00   1     daily loss limit\nA3       intraday  failed  $49,900.00   $50,000.00   0     max loss\n"
+},
+{
+"cmd": "go run ./cmd/riskengine run",
+"out": "usage: riskengine <run|serve> -scenario <file> [flags]\nexit status 2\n"
+}
+]
+},
+{
+"n": 6,
+"title": "The actor",
+"adv": false,
+"files": [
+"internal/engine/actor.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"cmd": "go test -race -v -run TestActorRace ./internal/engine",
+"out": "=== RUN   TestActorRace\n--- PASS: TestActorRace (0.01s)\nPASS\nok  \trisk_engine/internal/engine\t1.020s\n"
+}
+]
+},
+{
+"n": 7,
+"title": "Serve it over HTTP",
+"adv": false,
+"files": [
+"internal/api/api.go",
+"cmd/riskengine/main.go"
+],
+"auto": true,
+"why": "",
+"steps": [
+{
+"bg": true,
+"cmd": "go run ./cmd/riskengine serve -scenario samples/scenario.jsonl",
+"port": 8080,
+"wait": 2
+},
+{
+"cmd": "sleep 0.5; curl -s localhost:8080/accounts",
+"out": "{\"accounts\":[{\"id\":\"A1\",\"plan\":\"static\",\"status\":\"passed\",\"balance\":\"$53,100.00\",\"equity\":\"$53,100.00\",\"threshold\":\"$48,000.00\",\"days\":3},{\"id\":\"A2\",\"plan\":\"eod\",\"status\":\"failed\",\"reason\":\"daily loss limit\",\"balance\":\"$50,050.00\",\"equity\":\"$50,050.00\",\"threshold\":\"$49,050.00\",\"days\":1},{\"id\":\"A3\",\"plan\":\"intraday\",\"status\":\"failed\",\"reason\":\"max loss\",\"balance\":\"$49,900.00\",\"equity\":\"$49,900.00\",\"threshold\":\"$50,000.00\",\"days\":0}]}\n"
+},
+{
+"cmd": "curl -s localhost:8080/accounts/A3",
+"out": "{\"id\":\"A3\",\"plan\":\"intraday\",\"status\":\"failed\",\"reason\":\"max loss\",\"balance\":\"$49,900.00\",\"equity\":\"$49,900.00\",\"threshold\":\"$50,000.00\",\"days\":0}\n"
+},
+{
+"cmd": "curl -s 'localhost:8080/events?kind=breach'",
+"out": "{\"count\":2,\"events\":[{\"seq\":9,\"time\":\"2026-12-01T15:35:00Z\",\"account\":\"A3\",\"kind\":\"breach\",\"text\":\"BREACH max loss: equity $49,900.00 \\u003c= threshold $50,000.00 -\\u003e flattened, balance $49,900.00\"},{\"seq\":14,\"time\":\"2026-12-02T15:03:00Z\",\"account\":\"A2\",\"kind\":\"breach\",\"text\":\"BREACH daily loss limit: day P/L -$1,000.00 -\\u003e flattened, balance $50,050.00\"}]}\n"
+},
+{
+"cmd": "curl -s -w '%{http_code}\\n' localhost:8080/accounts/Z9",
+"out": "{\"error\":\"account not found\"}\n404\n"
+}
+]
+},
+{
+"n": 8,
+"title": "Events in PostgreSQL",
+"adv": false,
+"files": [
+"db/migrations/001_events.sql",
+"internal/store/events.go",
+"cmd/riskengine/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 9,
+"title": "Docker Compose",
+"adv": false,
+"files": [
+"Dockerfile",
+"compose.yaml",
+".env.example"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 10,
+"title": "Live prices",
+"adv": true,
+"files": [
+"internal/feed/binance.go",
+"cmd/riskengine/main.go"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+},
+{
+"n": 11,
+"title": "Show it",
+"adv": true,
+"files": [
+"README.md"
+],
+"auto": false,
+"why": "the example output can't be reproduced here (Docker, PostgreSQL or live data)",
+"steps": []
+}
+]
+}
+]
+}

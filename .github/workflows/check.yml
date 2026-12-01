@@ -1,0 +1,17 @@
+name: Task checker
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Check every task you've started
+        run: python3 checker/check.py --summary "$GITHUB_STEP_SUMMARY"
