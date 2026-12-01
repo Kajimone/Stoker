@@ -162,6 +162,25 @@ def show(s):
     return s.replace(" ", "·") if s.strip() == "" or s != s.rstrip() else s
 
 
+def progress_code(ok):
+    """gtf:slug=0-3,5;slug2=1  (task numbers that passed, as ranges)"""
+    parts = []
+    for slug, nums in ok.items():
+        nums = sorted(set(nums))
+        if not nums:
+            continue
+        rng, start, prev = [], nums[0], nums[0]
+        for n in nums[1:] + [None]:
+            if n is not None and n == prev + 1:
+                prev = n
+                continue
+            rng.append(str(start) if start == prev else f"{start}-{prev}")
+            if n is not None:
+                start = prev = n
+        parts.append(f"{slug}=" + ",".join(rng))
+    return "gtf:" + ";".join(parts) if parts else ""
+
+
 def main(argv):
     verbose = "-v" in argv
     args = [a for a in argv if not a.startswith("-")]
@@ -180,6 +199,7 @@ def main(argv):
     env.update({"GOFLAGS": "-count=1", "TERM": "dumb", "NO_COLOR": "1"})
     failed = 0
     rows = []
+    ok_tasks = {}
     tmp = tempfile.mkdtemp(prefix="gtf-check-")
     try:
         for page in folders:
@@ -208,6 +228,7 @@ def main(argv):
                 res = run_task(t, work, env)
                 bad = [(cmd, e, normalize(a, work, page["dir"])) for cmd, e, a in res if normalize(e, None, page["dir"]) != normalize(a, work, page["dir"])]
                 if not bad:
+                    ok_tasks.setdefault(page["slug"], []).append(t["n"])
                     counts["ok"] += 1
                     print(f"  {c('32', 'OK     ')} {label}")
                     continue
@@ -234,11 +255,17 @@ def main(argv):
             print(c("2", f"  {counts['ok']} OK, {counts['fail']} failing, {counts['todo']} not started, {counts['manual']} to check by hand"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    code = progress_code(ok_tasks)
+    if code:
+        print(c("1", "\nProgress code") + " (copy the whole line, then paste it on the site's home page, in Import from the checker):")
+        print(code)
     if summary:
         with open(summary, "a") as f:
             f.write("## Task checker\n\n| Folder | OK | Failing | Not started | By hand |\n|---|---|---|---|---|\n")
             for page, k in rows:
                 f.write(f"| `{page['dir']}` | {k['ok']} | {k['fail']} | {k['todo']} | {k['manual']} |\n")
+            if code:
+                f.write(f"\nProgress code for the site (home page, Import from the checker):\n\n```\n{code}\n```\n")
     return 1 if failed else 0
 
 
