@@ -1,9 +1,7 @@
 #!/bin/bash
 
-echo folders ready
-
-mkdir journal/2026
-mkdir journal/notes
+mkdir -p journal/2026/december
 cd journal
-mkdir december
+mkdir -p notes
 
+echo folders ready
